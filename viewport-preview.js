@@ -105,8 +105,8 @@
   controls.className = 'nav-controls';
   controls.append(deviceSwitch, themeSwitch);
 
-  const nav = document.querySelector('.nav, .site-nav');
-  const languageSwitch = nav?.querySelector('.lang-switch, .lang');
+  const nav = document.querySelector('.nav, .site-nav, .top nav');
+  const languageSwitch = nav?.querySelector('.lang-switch, .lang, .case-lang, a[hreflang]');
   if (nav) {
     nav.insertBefore(controls, languageSwitch || null);
   } else {
