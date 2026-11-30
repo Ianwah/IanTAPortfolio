@@ -1,20 +1,39 @@
-# Omni Mini Factory — Portfolio Site
+# Ian Wang — Technical Artist Portfolio (v5)
 
-零依賴響應式作品集，內容與素材優先取自 `../release/OmniMiniFac_Portfolio_v1/` 的已驗證公開發布包，並補充同一工作區內已有證據的 CAD Asset Toolkit 與 PIS Road 專案。
+零依賴靜態響應式作品集網站，支援 Light / Dark 主題切換與中英雙語（ZH / EN）對照，收錄 4 項技術美術與數位孿生工程案例及 `Visual Lab` 視覺實驗室。
 
-`index.html` 是精簡的中文 60 秒招聘入口，導覽列可切換至完整英文版 `index-en.html`；`omni-mini-factory.html` 保留完整主案例，`cad-asset-toolkit.html` 與 `procedural-road.html` 為兩個延伸案例摘要。首頁樣式與互動分別位於 `portfolio-home.css`、`portfolio-home.js`，摘要頁共用 `case-brief.css`。
+## 頁面結構
 
-首頁案例區採左側文字清單與右側 sticky 視覺舞台；捲動焦點或滑鼠／鍵盤焦點切換專案時，以灰階遮色片過場更新圖片。窄螢幕會退化為每個案例自帶圖片的單欄版面。
+- **作品集首頁**：`index.html`（中文）／ `index-en.html`（英文），包含 Showreel 影片（`assets/video/banner-video-v4.mp4`）、左側案例清單與右側 sticky 預覽舞台。
+- **CASE 01 — DSX Liquid-Cooled AI Pod**：`dsx-liquid-cooling.html` / `dsx-liquid-cooling-en.html`（樣式與互動：`dsx-case.css`、`dsx-case.js`），涵蓋 Creo STEP AP242 直轉 OpenUSD、Omniverse Kit 109 Sublayer、凹槽碰撞與機構關節、兩階段幾何干涉檢核、3 層液冷機房與熱電遙測。
+- **CASE 02 — Omni Mini Factory**：`omni-mini-factory.html` / `omni-mini-factory-en.html`（主樣式：`styles.css`、`umber-theme.css`、`script.js`），展示程序化設備、USD `defectState` 變體與合成資料管線。
+- **CASE 03 — CAD Asset Toolkit**：`cad-asset-toolkit.html` / `cad-asset-toolkit-en.html`（共用摘要樣式：`case-brief.css`），展示批次網格處理、LOD 與 PBR 貼圖自動化工具鏈。
+- **CASE 04 — Procedural Road**：`procedural-road.html` / `procedural-road-en.html`（共用摘要樣式：`case-brief.css`），展示道路程序化場景組裝與變體生成。
+- **Visual Lab**：`visual-lab.html` / `visual-lab-en.html`（`visual-lab.css`、`visual-lab.js`），收錄產品與材質視覺研究紀錄。
+- **共用主題與視窗控制**：`umber-theme.css`、`type-scale.css`、`viewport-preview.js`（提供 Light / Dark 主題、桌機／行動裝置比例預覽切換與全域 `/` 識別符號適配）。
 
 ## 本機預覽
 
-在 `OmniMiniFacProject` 目錄啟動任一靜態伺服器，例如：
+在 `portfolio-site-v5` 目錄執行任一靜態伺服器即可預覽（支援影片與相對路徑切換）：
 
 ```powershell
-node portfolio-site/preview-server.mjs
+python -m http.server 8080
 ```
 
-然後開啟 `http://localhost:8080/portfolio-site/`。
+或使用隨附的 Node.js 預覽伺服器：
 
-> 不建議直接以 `file://` 開啟；透過 HTTP 預覽可確保影片與下載連結行為一致。
+```powershell
+node preview-server.mjs
+```
 
+啟動後於瀏覽器開啟 `http://127.0.0.1:8080/`（或 `http://localhost:8080/`）。
+
+> 不建議直接以 `file://` 開啟；透過 HTTP 預覽可確保影片播放、範圍請求與跨頁導覽行為一致。
+
+## 內容原則
+
+- **Case 01（DSX）**：僅呈現來自 Creo、OpenUSD（`pxr`）與 NVIDIA Omniverse Kit 109 實測環境之管線數據、階段稽核結果與熱電遙測指標。
+- **Case 02（Omni Mini Factory）**：USD `defectState` 僅宣稱 `Clean` / `MissingPart`；`Scratch` 明確標示為 Blender Geometry Nodes；資料集只宣稱已存在的 RGB PNG 與 JSON label。
+- **Case 03（CAD Asset Toolkit）**：明示為合成工程測試網格，不宣稱真實客戶 CAD 經驗。
+- **Case 04（Procedural Road）**：目前只宣稱場景變體與 metadata，不宣稱 segmentation、depth 或 bbox 標註。
+- **個人資訊**：姓名（Ian Wang / 王奕儼）、職稱、公開經歷與聯絡方式僅使用本人提供之內容。

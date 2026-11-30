@@ -1,0 +1,173 @@
+/* Scoped Swiss-grid editorial styles & adaptive dark theme for DSX Liquid-Cooled AI Pod. */
+
+.dsx-case-page .hero-media::after{content:"PROJECT DEMO FILM · 2026"}
+.dsx-case-page .hero-media video{width:100%;aspect-ratio:16/9;background:#0b1017;display:block}
+.dsx-case-page .hero-actions .button,
+.dsx-case-page .appendix-section .button{padding:11px 18px;gap:14px}
+.dsx-case-page .image-frame img{filter:none}
+.dsx-case-page .image-frame:hover img{filter:none}
+
+.dsx-hero-poster{width:100%;display:block;padding:0;border:1px solid var(--line);background:#0c1118}
+.dsx-hero-poster img{width:100%;aspect-ratio:16/9;object-fit:cover}
+
+.dsx-case-page .pipeline-tabs.dsx-tabs-4{grid-template-columns:repeat(4,1fr)}
+
+.dsx-diagram-frame{position:relative;width:100%;display:block;padding:30px 26px 46px;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:zoom-in;text-align:left;transition:border-color .2s}
+.dsx-diagram-frame:hover,.dsx-diagram-frame:focus-visible{border-color:var(--text);outline:none}
+.dsx-diagram-frame svg{width:100%;height:auto;display:block}
+
+/* Non-destructive OpenUSD Layer Stack */
+.dsx-layer-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.85fr);gap:72px;align-items:start}
+.dsx-layer-stack{display:grid;gap:0;border:1px solid var(--line);background:var(--bg)}
+.dsx-layer-card{padding:24px 26px;border-bottom:1px solid var(--line);background:var(--panel)}
+.dsx-layer-card:last-child{border-bottom:0}
+.dsx-layer-card.is-base{background:var(--bg-2)}
+.dsx-layer-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.dsx-layer-tag{font:10px var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.dsx-layer-badge{font:9px var(--mono);letter-spacing:.12em;padding:4px 8px;border:1px solid var(--line);color:var(--text);text-transform:uppercase}
+.dsx-layer-card h3{margin:0 0 8px;font:500 15px var(--mono);letter-spacing:.02em;word-break:break-word}
+.dsx-layer-card p{margin:0;font-size:13px;line-height:1.85;color:var(--muted)}
+.dsx-layer-arrow{display:flex;justify-content:space-between;align-items:center;padding:8px 26px;border-bottom:1px solid var(--line);background:var(--bg);font:10px var(--mono);letter-spacing:.14em;color:var(--muted)}
+
+/* Balanced landscape media grid for CAD / Physics / Telemetry screenshots */
+.dsx-feature-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr);gap:68px;align-items:start}
+.dsx-media-wide{width:100%;display:block}
+.dsx-media-wide img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1017}
+.dsx-media-caption{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--muted)}
+.dsx-video-frame{border:1px solid var(--line);background:var(--panel)}
+.dsx-video-frame video{width:100%;aspect-ratio:16/9;background:#0b1017;display:block}
+.dsx-video-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+
+/* Audit summary table */
+.dsx-table-wrap{margin-top:26px;border:1px solid var(--line);background:var(--panel);overflow-x:auto}
+.dsx-audit-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.dsx-audit-table th,.dsx-audit-table td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+.dsx-audit-table tr:last-child td{border-bottom:0}
+.dsx-audit-table th{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--bg-2)}
+.dsx-audit-table code{font:11.5px var(--mono);color:var(--text)}
+.dsx-badge{display:inline-block;padding:3px 8px;font:600 10px var(--mono);letter-spacing:.1em;border:1px solid var(--line);white-space:nowrap}
+.dsx-badge.is-pass{border-color:#2e6f40;color:#205730;background:rgba(46,111,64,.08)}
+.dsx-badge.is-clash{border-color:#b33025;color:#99241b;background:rgba(179,48,37,.09)}
+.dsx-badge.is-overlap{border-color:#8a6814;color:#6e520c;background:rgba(138,104,20,.08)}
+
+/* 3-Layer MEP Pod architectural cards */
+.dsx-mep-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--panel);margin-bottom:34px}
+.dsx-mep-card{padding:28px 26px;border-right:1px solid var(--line)}
+.dsx-mep-card:last-child{border-right:0}
+.dsx-mep-elev{display:inline-block;margin-bottom:14px;padding:4px 9px;border:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.dsx-mep-card h3{margin:0 0 12px;font-size:18px;font-weight:500;letter-spacing:.04em}
+.dsx-mep-card p{margin:0 0 18px;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.dsx-mep-specs{margin:0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;font:11px var(--mono);color:var(--muted);display:grid;gap:7px}
+
+.dsx-dual-media{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+.dsx-dual-media .image-frame{width:100%;display:block}
+.dsx-dual-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+
+/* Telemetry thermal ramp legend */
+.dsx-telemetry-legend{margin:22px 0 26px;padding:16px 18px;border:1px solid var(--line);background:var(--panel)}
+.dsx-telemetry-legend-head{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+.dsx-telemetry-bar{height:8px;width:100%;background:linear-gradient(90deg,#1a73f2 0%,#1fc759 35%,#f2c71a 68%,#f2261f 100%)}
+.dsx-telemetry-stops{display:flex;justify-content:space-between;margin-top:8px;font:10px var(--mono);color:var(--muted)}
+
+/* Structured evidence modal */
+dialog.dsx-modal{width:min(94vw,1080px);max-height:90vh;padding:0;overflow:hidden}
+.dsx-modal-shell{display:grid;grid-template-rows:auto 1fr;max-height:90vh}
+.dsx-modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+.dsx-modal-head h3{margin:0;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dsx-modal-head .lightbox-close{position:static;flex:0 0 auto;display:grid;place-items:center;line-height:1;padding:0}
+.dsx-modal-body{padding:26px;overflow:auto;max-height:calc(90vh - 68px)}
+.dsx-modal-body svg{width:100%;height:auto;display:block}
+.dsx-modal-note{margin:0 0 18px;padding:14px 16px;border-left:2px solid var(--text);background:var(--bg-2);font-size:13px;line-height:1.8;color:var(--muted)}
+.dsx-modal-subhead{margin:26px 0 12px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dsx-modal-subhead:first-child{margin-top:0}
+.dsx-pre{margin:0;padding:18px;border:1px solid var(--line);background:var(--bg-2);font:12px/1.7 var(--mono);overflow-x:auto;color:var(--text)}
+
+@media(max-width:980px){
+  .dsx-case-page .pipeline-tabs.dsx-tabs-4{grid-template-columns:repeat(4,190px)}
+  .dsx-layer-grid,.dsx-feature-grid,.dsx-dual-media{grid-template-columns:1fr;gap:40px}
+  .dsx-mep-layers{grid-template-columns:1fr}
+  .dsx-mep-card{border-right:0;border-bottom:1px solid var(--line)}
+  .dsx-mep-card:last-child{border-bottom:0}
+}
+
+@media(max-width:700px){
+  .dsx-case-page .hero-actions .button,
+  .dsx-case-page .appendix-section .button{padding:12px 16px}
+  .dsx-diagram-frame{padding:18px 14px 40px}
+  .dsx-layer-card,.dsx-mep-card{padding:20px 18px}
+  .dsx-modal-body{padding:18px}
+  .dsx-audit-table th,.dsx-audit-table td{padding:10px 11px;font-size:12px}
+}
+
+/* Complete dark-mode parity overriding hardcoded light colors in umber-theme.css */
+html[data-theme="dark"] .dsx-case-page .site-nav{background:#121311!important;border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .site-nav a.nav-cta{color:#121311!important;background:#f0f0ed!important;border-color:#f0f0ed!important}
+html[data-theme="dark"] .dsx-case-page .site-nav a.nav-cta:hover,
+html[data-theme="dark"] .dsx-case-page .site-nav a.nav-cta:focus-visible{color:#f0f0ed!important;background:transparent!important;border-color:#f0f0ed!important}
+html[data-theme="dark"] .dsx-case-page .brand-mark i{background:#f0f0ed!important}
+html[data-theme="dark"] .dsx-case-page .nav-toggle span:not(.sr-only){background:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .eyebrow,
+html[data-theme="dark"] .dsx-case-page .section-index,
+html[data-theme="dark"] .dsx-case-page .mono-label{color:#a9aaa5}
+html[data-theme="dark"] .dsx-case-page .hero h1{color:#f4f4f0}
+html[data-theme="dark"] .dsx-case-page .hero-lede{color:#c8c9c4}
+html[data-theme="dark"] .dsx-case-page .button.ghost{color:#deded9!important;background:transparent!important;border:1px solid #5a5b56!important}
+html[data-theme="dark"] .dsx-case-page .button.ghost:hover,
+html[data-theme="dark"] .dsx-case-page .button.ghost:focus-visible{color:#121311!important;background:#f0f0ed!important;border-color:#f0f0ed!important}
+html[data-theme="dark"] .dsx-case-page .hero-media::after,
+html[data-theme="dark"] .dsx-case-page .media-topline,
+html[data-theme="dark"] .dsx-case-page .media-caption,
+html[data-theme="dark"] .dsx-case-page .brand small{color:#9a9b95}
+html[data-theme="dark"] .dsx-case-page .media-topline{border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .zoom-hint{background:rgba(18,19,17,.9);color:#ecece7;border:1px solid #454642}
+html[data-theme="dark"] .dsx-case-page .comparison-card{background:#171816;border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .comparison-header{color:#b6b7b1}
+html[data-theme="dark"] .dsx-case-page .comparison-card>p{color:#c4c5bf;border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .comparison-card code{color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .evidence-grid{border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .evidence-card{background:#171816;border-color:#383936;color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .evidence-card .card-kicker{color:#a9aaa5}
+html[data-theme="dark"] .dsx-case-page .evidence-card small{color:#a4a59f}
+html[data-theme="dark"] .dsx-case-page .challenge-grid{border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .challenge-grid article{border-color:#383936;background:transparent}
+html[data-theme="dark"] .dsx-case-page .challenge-grid article>span{color:#a9aaa5}
+html[data-theme="dark"] .dsx-case-page .challenge-grid h3{color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .challenge-grid p{color:#b6b7b1}
+html[data-theme="dark"] .dsx-case-page .appendix-section{border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .appendix-copy h2{color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .appendix-copy>p:last-child{color:#b6b7b1}
+html[data-theme="dark"] .dsx-case-page .site-footer{border-color:#383936;color:#9a9b95}
+html[data-theme="dark"] .dsx-case-page .site-footer strong{color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .site-footer>a{color:#deded9;border-color:#5a5b56}
+html[data-theme="dark"] .dsx-case-page .lightbox,
+html[data-theme="dark"] .dsx-case-page dialog.dsx-modal{background:#171816;color:#f0f0ed;border-color:#3d3e3a}
+html[data-theme="dark"] .dsx-case-page .lightbox::backdrop,
+html[data-theme="dark"] .dsx-case-page dialog.dsx-modal::backdrop{background:rgba(6,7,6,.88)}
+html[data-theme="dark"] .dsx-case-page .lightbox-close{background:#272824;color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .lightbox p{color:#b6b7b1}
+html[data-theme="dark"] .dsx-case-page .dsx-diagram-frame{background:#171816;border-color:#383936;color:#f0f0ed}
+html[data-theme="dark"] .dsx-case-page .dsx-layer-stack,
+html[data-theme="dark"] .dsx-case-page .dsx-layer-card,
+html[data-theme="dark"] .dsx-case-page .dsx-layer-arrow,
+html[data-theme="dark"] .dsx-case-page .dsx-table-wrap,
+html[data-theme="dark"] .dsx-case-page .dsx-mep-layers,
+html[data-theme="dark"] .dsx-case-page .dsx-mep-card,
+html[data-theme="dark"] .dsx-case-page .dsx-telemetry-legend,
+html[data-theme="dark"] .dsx-case-page .dsx-video-frame,
+html[data-theme="dark"] .dsx-case-page .dsx-video-bar{border-color:#383936}
+html[data-theme="dark"] .dsx-case-page .dsx-layer-card,
+html[data-theme="dark"] .dsx-case-page .dsx-table-wrap,
+html[data-theme="dark"] .dsx-case-page .dsx-mep-layers,
+html[data-theme="dark"] .dsx-case-page .dsx-telemetry-legend,
+html[data-theme="dark"] .dsx-case-page .dsx-video-frame,
+html[data-theme="dark"] .dsx-case-page .dsx-modal-head{background:#181917}
+html[data-theme="dark"] .dsx-case-page .dsx-video-bar{color:#9a9b95}
+html[data-theme="dark"] .dsx-case-page .dsx-layer-card.is-base,
+html[data-theme="dark"] .dsx-case-page .dsx-audit-table th,
+html[data-theme="dark"] .dsx-case-page .dsx-modal-note,
+html[data-theme="dark"] .dsx-case-page .dsx-pre{background:#121311}
+html[data-theme="dark"] .dsx-case-page .dsx-badge.is-pass{border-color:#4fa367;color:#8cd9a0;background:rgba(79,163,103,.14)}
+html[data-theme="dark"] .dsx-case-page .dsx-badge.is-clash{border-color:#e05a4f;color:#ff8f85;background:rgba(224,90,79,.16)}
+html[data-theme="dark"] .dsx-case-page .dsx-badge.is-overlap{border-color:#d4a738;color:#f0cd6e;background:rgba(212,167,56,.14)}
+.dsx-media-todo{margin:12px 0 0;font:500 12px/1.6 var(--sans)}
+html[data-theme="dark"] .dsx-case-page .review-temp{color:#ff7b72!important}

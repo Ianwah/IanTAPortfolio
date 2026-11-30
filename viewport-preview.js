@@ -23,7 +23,7 @@
     html[data-theme="dark"]{color-scheme:dark;--bg:#121311!important;--bg-2:#181917!important;--ink:#f0f0ed!important;--text:#f0f0ed!important;--muted:#a9aaa5!important;--line:#383936!important;--blue:#deded9!important;--yellow:#777!important;--dark:#090a09!important;--panel:#1a1b19!important;--panel-2:#242522!important;--cyan:#deded9!important;--violet:#bbb!important;--mint:#aaa!important;--orange:#aaa!important;--green:#ccc!important}
     html[data-theme="dark"] body{background:#121311!important;color:#f0f0ed!important}
     html[data-theme="dark"] .header,html[data-theme="dark"] .site-header,html[data-theme="dark"] .top{background:rgba(18,19,17,.96)!important;border-color:#383936!important}
-    html[data-theme="dark"] .identity i{background:#f0f0ed!important}
+    html[data-theme="dark"] .identity i,html[data-theme="dark"] .brand-mark i{background:#f0f0ed!important}
     html[data-theme="dark"] .nav,html[data-theme="dark"] .site-nav{background:#121311!important}
     html[data-theme="dark"] .nav a:not(.nav-cta),html[data-theme="dark"] .site-nav a:not(.button),html[data-theme="dark"] .hero-intro>p,html[data-theme="dark"] .about-lead>p:not(.section-tag),html[data-theme="dark"] .hero-copy,html[data-theme="dark"] .detail span,html[data-theme="dark"] .lead,html[data-theme="dark"] .content p{color:#c8c9c4!important}
     html[data-theme="dark"] .nav-cta,html[data-theme="dark"] .button{color:#121311!important;background:#f0f0ed!important;border-color:#f0f0ed!important}

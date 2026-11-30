@@ -345,3 +345,25 @@ body::before{
   .appendix-copy>p:last-child{font-size:13px}
   .site-footer{margin-inline:20px}
 }
+
+.case-nav{max-width:var(--max);margin:0 auto;padding:28px 24px 52px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px;font-weight:400;letter-spacing:.08em}
+.case-nav a{display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.case-nav a:hover,.case-nav a:focus-visible{border-color:currentColor}
+@media(max-width:700px){.case-nav{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px 44px}}
+html[data-theme="dark"] .case-nav{border-color:#383936}
+html[data-theme="dark"] .case-nav a{color:#deded9}
+html[data-theme="dark"] .brand-mark i{background:#f0f0ed!important}
+html[data-theme="dark"] .omni-case-page .site-nav a.nav-cta{color:#121311!important;background:#f0f0ed!important;border-color:#f0f0ed!important}
+html[data-theme="dark"] .omni-case-page .site-nav a.nav-cta:hover,
+html[data-theme="dark"] .omni-case-page .site-nav a.nav-cta:focus-visible{color:#f0f0ed!important;background:transparent!important;border-color:#f0f0ed!important}
+html[data-theme="dark"] .hero-lede{color:#c8c9c4}
+html[data-theme="dark"] .omni-case-page .eyebrow,
+html[data-theme="dark"] .omni-case-page .section-index,
+html[data-theme="dark"] .omni-case-page .mono-label{color:#a9aaa5}
+html[data-theme="dark"] .omni-case-page .hero h1{color:#f4f4f0}
+html[data-theme="dark"] .omni-case-page .button.ghost{color:#deded9!important;background:transparent!important;border:1px solid #5a5b56!important}
+html[data-theme="dark"] .omni-case-page .button.ghost:hover,
+html[data-theme="dark"] .omni-case-page .button.ghost:focus-visible{color:#121311!important;background:#f0f0ed!important;border-color:#f0f0ed!important}
+.omni-case-page .hero-actions .button,
+.omni-case-page .appendix-section .button{padding:11px 18px;gap:14px}
+@media(max-width:700px){.omni-case-page .hero-actions .button,.omni-case-page .appendix-section .button{padding:12px 16px}}

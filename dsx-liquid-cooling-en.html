@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NVIDIA DSX Liquid-Cooled AI Pod digital twin: direct Creo STEP AP242 to OpenUSD pipeline, cavity physics, .md feature and two-phase clash auditing, 3-layer MEP assembly, and live Kit 109 telemetry.">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>DSX Liquid-Cooled AI Pod — Native CAD-to-OpenUSD Digital Twin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="umber-theme.css?v=20261130-4">
+  <link rel="stylesheet" href="type-scale.css">
+  <link rel="stylesheet" href="dsx-case.css?v=20261130-2">
+  <script src="dsx-case.js?v=20261130-2" defer></script>
+  <script src="viewport-preview.js?v=20261130-3" defer></script>
+</head>
+<body class="omni-case-page dsx-case-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="Back to page top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>DSX LIQUID-COOLED POD</strong><small>TECHNICAL ART CASE STUDY</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Open menu</span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation" data-nav>
+      <a class="portfolio-home-link" href="index-en.html">Portfolio Home</a>
+      <div class="case-section-nav" aria-label="Case reading progress">
+        <a href="#pipeline" data-section-nav="pipeline">Pipeline</a><a href="#mcad" data-section-nav="mcad">MCAD &amp; Physics</a><a href="#audit" data-section-nav="audit">Audit</a><a href="#mep" data-section-nav="mep">MEP &amp; Thermal</a>
+      </div>
+      <a class="lang-switch" href="dsx-liquid-cooling.html" lang="zh-Hant" hreflang="zh-Hant">中</a>
+      <a class="nav-cta" href="#downloads">Appendix</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> CASE 01 · NVIDIA DSX · NATIVE CAD-TO-USD · LIQUID-COOLED DIGITAL TWIN</p>
+        <h1 id="hero-title">DSX Liquid-Cooled AI Pod</h1>
+        <p class="hero-lede">An end-to-end CAD-to-OpenUSD engineering pipeline built natively in Omniverse Kit 109 directly from Creo STEP AP242 assemblies—combining non-destructive Sublayer shading, hollow-cavity physics and joints, Markdown-driven thin-wall and two-phase geometry clash auditing, parametric 3-layer MEP Pod assembly, and live thermal/power telemetry.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#pipeline">View full pipeline <span aria-hidden="true">↓</span></a>
+          <a class="button ghost" href="#audit">Inspect clash audit ↓</a>
+        </div>
+        <ul class="tool-list" aria-label="Tools used">
+          <li>Creo</li>
+          <li>STEP AP242</li>
+          <li>OpenUSD (pxr)</li>
+          <li>Omniverse Kit 109</li>
+          <li>UsdPhysics / PhysX</li>
+          <li>Python 3.12</li>
+        </ul>
+      </div>
+      <div class="hero-media reveal">
+        <div class="media-topline"><span>NATIVE OPENUSD / 3-LAYER MEP POD</span><span>FFL Y=0 · mm</span></div>
+        <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/01_dsx_pod_hero_clean.png" aria-label="NVIDIA DSX liquid-cooled AI Pod end-to-end demo video">
+          <source src="assets/dsx/dsx_demo_v2.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <div class="media-caption"><span class="live-dot"></span><span>Creo AP242 → OpenUSD → Kit 109 Telemetry</span><span>AUTOPLAY · LOOP</span></div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Project measured outcomes">
+      <div class="metric"><strong>CAD → USD</strong><span>Direct Creo STEP AP242 to OpenUSD</span></div>
+      <div class="metric"><strong>2.000 mm</strong><span>6-face shell audit (0.000 mm max err)</span></div>
+      <div class="metric"><strong>≤ 0.05 mm</strong><span>Dual blind-mate QD coaxial offset</span></div>
+      <div class="metric"><strong>120 + 8</strong><span>Instanced floor tiles &amp; referenced racks</span></div>
+      <div class="metric metric-pass"><strong>792.0 kW</strong><span>Pod IT load &amp; 63.8 °C hotspot telemetry</span></div>
+    </section>
+
+    <section class="section" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">01 / PIPELINE</p><h2 id="pipeline-title">Direct CAD-to-OpenUSD end-to-end pipeline</h2></div>
+        <p>From native Creo B-Rep accuracy through non-destructive Sublayers, spec-driven geometry audits, and a custom Kit 109 Pod and telemetry inspector.</p>
+      </div>
+      <div class="pipeline-tabs dsx-tabs-4 reveal" role="tablist" aria-label="DSX pipeline stages">
+        <button class="pipeline-tab is-active" type="button" role="tab" aria-selected="true" data-pipeline="0"><b>01</b><span>Creo AP242<small>Native MCAD source</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="1"><b>02</b><span>Sublayer MDL &amp; Physics<small>De-instance &amp; cavity</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="2"><b>03</b><span>.md Spec &amp; Clash Audit<small>No-Play verification</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="3"><b>04</b><span>3-Layer MEP &amp; Telemetry<small>Kit 109 Extension</small></span></button>
+      </div>
+      <div class="pipeline-detail reveal" data-pipeline-detail>
+        <div>
+          <span class="detail-label">STEP 01</span>
+          <h3>Native Creo STEP AP242</h3>
+          <p>Modeled a 19-product Creo assembly in mmns_abs units anchored to a bottom-center CSYS_OMNIVERSE_DATUM (Y-up, +Z front), featuring a 30 mm hollow rack frame, a 2.00 mm shelled 2U server (BREP_WITH_VOIDS), and rear Ø40 mm coolant manifolds.</p>
+        </div>
+        <ul>
+          <li>19-product Creo native assembly via direct STEP AP242</li>
+          <li>600 × 2100 × 1200 mm frame with 30 mm hollow walls</li>
+          <li>2.00 mm shelled 2U chassis + blind-mate QD ports</li>
+        </ul>
+      </div>
+      <button class="dsx-diagram-frame reveal" type="button" data-svg-lightbox="#dsx-pipeline-svg" data-modal-title="DSX END-TO-END OPENUSD PIPELINE" aria-label="Enlarge the end-to-end DSX pipeline architecture diagram">
+        <svg id="dsx-pipeline-svg" viewBox="0 0 1120 300" role="img" aria-label="End-to-end DSX pipeline diagram from Creo STEP AP242 to OpenUSD Sublayers, .md audit, 3-layer MEP Pod, and telemetry">
+          <defs>
+            <marker id="dsx-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <text x="16" y="24" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="2">END-TO-END CAD-TO-USD ARCHITECTURE · DIRECT STEP AP242 EXPORT · METERSPERUNIT = 0.001 (MM) · Y-UP</text>
+
+          <!-- Stage 1 -->
+          <rect x="16" y="48" width="242" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="32" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 01 · CREO</text>
+          <text x="32" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">Native STEP AP242</text>
+          <line x1="32" y1="112" x2="242" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="32" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 19-product CAD assembly</text>
+          <text x="32" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 30 mm hollow rack frame</text>
+          <text x="32" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 2.00 mm shelled 2U chassis</text>
+          <text x="32" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Ø40 mm manifold &amp; QD</text>
+
+          <line x1="258" y1="135" x2="294" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 2 -->
+          <rect x="296" y="48" width="250" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="312" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 02 · SUBLAYERS</text>
+          <text x="312" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">MDL &amp; Cavity Physics</text>
+          <line x1="312" y1="112" x2="530" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="312" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• deinstance_subtree() + Y-up</text>
+          <text x="312" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 4 OmniPBR.mdl rule bindings</text>
+          <text x="312" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• ConvexDecomposition cavity</text>
+          <text x="312" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 2 Revolute + 1 Prismatic</text>
+
+          <line x1="546" y1="135" x2="582" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 3 -->
+          <rect x="584" y="48" width="250" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="600" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 03 · NO-PLAY QA</text>
+          <text x="600" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">.md Spec &amp; Clash Audit</text>
+          <line x1="600" y1="112" x2="818" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="600" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-01 Datum: Min Y = 0.000 mm</text>
+          <text x="600" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-03 Shell: avg 2.000 mm</text>
+          <text x="600" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-04 QD offset ≤ 0.050 mm</text>
+          <text x="600" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Broad AABB → Narrow Mesh</text>
+
+          <line x1="834" y1="135" x2="870" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 4 -->
+          <rect x="872" y="48" width="232" height="174" fill="var(--panel)" stroke="var(--text)" stroke-width="1.3"/>
+          <text x="888" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 04 · KIT 109</text>
+          <text x="888" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">MEP Pod &amp; Telemetry</text>
+          <line x1="888" y1="112" x2="1088" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="888" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 120 PointInstancer tiles</text>
+          <text x="888" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 8 Ref racks + 2 In-Row CDUs</text>
+          <text x="888" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 792.0 kW / PUE 1.08 heatmap</text>
+          <text x="888" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Lossless MDL Restore</text>
+
+          <!-- Bottom spec inputs -->
+          <rect x="16" y="244" width="1088" height="40" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+          <text x="32" y="268" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">MACHINE-READABLE INPUTS:  lc_rack_feature_spec.md (v2.0)   ·   mep_dsx_liquid_cooling.json (3-Layer Pod)   ·   rack_telemetry.json (DSX-POD-01)</text>
+        </svg>
+        <span class="zoom-hint">ENLARGE ↗</span>
+      </button>
+    </section>
+
+    <section class="section alt-section" id="mcad" aria-labelledby="mcad-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">02 / NATIVE MCAD &amp; SUBLAYERS</p><h2 id="mcad-title">Non-destructive OpenUSD Layer Stack &amp; automated shading</h2></div>
+        <p>The converted Creo STEP stage remains untouched; all industrial shading, axis normalization, and physics schemas compose cleanly via Sublayers.</p>
+      </div>
+      <div class="dsx-layer-grid">
+        <div class="dsx-layer-stack reveal" aria-label="OpenUSD non-destructive Sublayer stack">
+          <div class="dsx-layer-card">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 03 · STRONGEST OPINION</span><span class="dsx-layer-badge">UsdPhysics / TGS</span></div>
+            <h3>lc_rack_physics_convexDecomposition.usda</h3>
+            <p>Authors <code>/PhysicsScene</code> (<code>9810.0 mm/s²</code> gravity and TGS solver), rack frame <code>convexDecomposition</code> cavity colliders, dynamic rigid bodies, and 3 articulated joints.</p>
+          </div>
+          <div class="dsx-layer-arrow"><span>subLayers ↓</span><span>OVERRIDE LAYER</span></div>
+          <div class="dsx-layer-card">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 02 · MATERIAL &amp; AXIS</span><span class="dsx-layer-badge">UsdShade / OmniPBR</span></div>
+            <h3>lc_rack_shaded.usda</h3>
+            <p>Uses <code>rack_prim_resolver.py</code> to ensure CAD Converter's default <code>Z-up</code> axis is normalized to <code>Y-up</code>, runs <code>deinstance_subtree()</code>, and binds 4 industrial <code>OmniPBR.mdl</code> shaders with <code>strongerThanDescendants</code>.</p>
+          </div>
+          <div class="dsx-layer-arrow"><span>subLayers ↓</span><span>READ-ONLY CAD</span></div>
+          <div class="dsx-layer-card is-base">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 01 · CREO SOURCE (UNTOUCHED)</span><span class="dsx-layer-badge">STEP AP242</span></div>
+            <h3>asm_lc_rack_root_asm.usd</h3>
+            <p>Native 19-product Creo assembly authored in <code>mmns_abs</code> units and anchored to bottom-center <code>CSYS_OMNIVERSE_DATUM</code>, preserving full B-Rep dimensional fidelity.</p>
+          </div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">RACK_PRIM_RESOLVER.PY</p>
+          <h3>Creo uppercase hierarchy resolution &amp; de-instancing</h3>
+          <p>Omniverse CAD Converter wraps STEP parts into read-only <code>instanceable=true</code> prototypes and defaults <code>upAxis</code> to <code>Z</code>. Our shared semantic resolver bridges Creo's uppercase <code>_ASM</code> hierarchy and proxy stages, keeping vertices unrotated and grounded at <code>Y = 0</code>.</p>
+          <div class="spec-list">
+            <div><span>Shared resolver</span><b>rack_prim_resolver.py</b></div>
+            <div><span>Stage orientation</span><b>Z-up → Y-up (no rotation)</b></div>
+            <div><span>Unit scale</span><b>metersPerUnit = 0.001 (mm)</b></div>
+            <div><span>Shader stack</span><b>4 OmniPBR.mdl + PreviewSurface</b></div>
+          </div>
+          <button class="text-link" type="button" data-evidence-modal="evidence-stage-mdl" data-modal-title="STAGE &amp; LAYER EVIDENCE — PRIM TREE &amp; OMNIPBR SPECS">STAGE &amp; LAYER EVIDENCE <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="physics" aria-labelledby="physics-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">03 / CAVITY PHYSICS &amp; ARTICULATION</p><h2 id="physics-title">Hollow-cavity colliders &amp; 3-joint articulation</h2></div>
+        <p>With a 540 × 2040 mm internal cavity, choosing the right collision approximation determines whether a 2U liquid-cooled server slides cleanly or destabilizes from initial penetration.</p>
+      </div>
+      <div class="dsx-feature-grid">
+        <div class="reveal">
+          <div class="dsx-video-frame">
+            <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/02_clash_viewport_clean.png" aria-label="Hollow rack ConvexDecomposition collider wireframes and 3-joint live articulation demo video">
+              <source src="assets/dsx/dsx_lc.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            <div class="dsx-video-bar"><span>CAVITY COLLIDERS &amp; 3 ARTICULATED JOINTS</span><span>AUTOPLAY · LOOP</span></div>
+          </div>
+          <p class="dsx-media-caption">Live physics articulation capture: green/magenta wireframes preserve the 30 mm hollow rack cavity via <code>ConvexDecomposition</code> alongside Revolute door hinges (<code>-110° ~ 0°</code>) and the Prismatic 2U slide rail (<code>0 ~ 750 mm</code>).</p>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">SETUP_LC_RACK_PHYSICS.PY</p>
+          <h3>Preserving Internal Clearance with Convex Decomposition</h3>
+          <p>Applying <code>convexHull</code> to the hollow rack encloses the hollow interior as a solid hull, triggering an initial penetration impulse that destabilizes the 25.0 kg 2U server on Play. Switching to <code>convexDecomposition</code> preserves internal clearance so the server slides smoothly.</p>
+          <p>The script also derives <code>localPos0</code> and world-aligned <code>localRot0/1</code> directly from CAD world transforms, keeping angular and linear drives stable at millimeter scale under the PhysX TGS solver.</p>
+          <div class="spec-list">
+            <div><span>Solver / CCD</span><b>TGS · enableCCD = True</b></div>
+            <div><span>Rack frame wall</span><b>30 mm (540 × 2040 mm cavity)</b></div>
+            <div><span>Dynamic masses</span><b>Doors 15.0 kg · 2U Server 25.0 kg</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-cards reveal">
+        <div class="detail-card"><span>01 / REVOLUTE JOINT</span><strong>FrontDoor_RevoluteJoint</strong><small>Y-axis rotation -110° ~ 0°; left hinge pivot at X = -300 mm swinging outward (+Z).</small></div>
+        <div class="detail-card"><span>02 / REVOLUTE JOINT</span><strong>RearDoor_RevoluteJoint</strong><small>Y-axis rotation -110° ~ 0°; right hinge pivot at X = +300 mm swinging outward (-Z).</small></div>
+        <div class="detail-card"><span>03 / PRISMATIC JOINT</span><strong>Server2U_PrismaticJoint</strong><small>Z-axis slide travel 0 ~ +750 mm; collisionEnabled=True verifies true cavity clearance.</small></div>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="audit" aria-labelledby="audit-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">04 / SPEC-DRIVEN .MD &amp; TWO-PHASE CLASH</p><h2 id="audit-title">No-Play feature verification &amp; two-phase clash audit</h2></div>
+        <p>Machine-readable tolerances in lc_rack_feature_spec.md drive automated dimensional checks alongside broad-phase and exact triangle-mesh clash detection.</p>
+      </div>
+      <div class="comparison-card reveal">
+        <div class="comparison-header"><span><i class="clean-dot"></i> BROAD-PHASE · USDGEOM.BBOXCACHE (AABB)</span><span><i class="missing-dot"></i> NARROW-PHASE · EXACT MESH CLASH (NO-PLAY)</span></div>
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/05_ui_two_phase_clash_detected.jpg" data-caption="Two-phase geometry clash audit: 2U Server broad AABB(3) cleared by narrow mesh check; Rear Door vs Rear Manifold caught at CLASH(1)" aria-label="Enlarge two-phase geometry clash audit capture">
+          <img src="assets/dsx/05_ui_two_phase_clash_detected.jpg" alt="USD Composer viewport showing rear bracket penetration beside clean English Broad=AABB(1) Narrow=CLASH(1) and AABB(3) CLEAR report" loading="lazy">
+        </button>
+        <p><strong>Why two phases without pressing Play?</strong> Because the 2U server sits inside the hollow rack frame, broad-phase AABB triggers <code>AABB(3)</code> overlaps; exact triangle-mesh narrow-phase filtering eliminates the false positive (<code>CLEAR</code>) while catching the true bracket penetration (<code>CLASH(1)</code>).</p>
+      </div>
+
+      <div class="dsx-table-wrap reveal">
+        <table class="dsx-audit-table">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Specification Tolerance</th>
+              <th>Measured Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>C-01 Datum</strong></td>
+              <td><code>0.00 ± 0.50 mm</code></td>
+              <td><code>Min Y = 0.000 mm (err=0.000 mm)</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-02 2U Envelope</strong></td>
+              <td><code>440.00 × 88.90 (2U) × 800.00 ± 0.50 mm</code></td>
+              <td><code>440.00 W × 88.90 H × 800.00 D mm</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-03 Thin-Wall Shell</strong></td>
+              <td><code>2.00 ± 0.15 mm</code> (0.05 mm planar cluster)</td>
+              <td>All 6 faces <code>2.00 mm</code>, <code>avg=2.000 mm (max_err=0.000 mm)</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-04.1 / 04.2 Blind-Mate QD</strong></td>
+              <td>Radial coaxial offset <code>≤ 1.00 mm</code></td>
+              <td>Supply <code>0.000 mm</code> · Return <code>0.050 mm</code> (Z gap <code>15.0 mm</code>)</td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-05 2U Server vs Hollow Frame</strong></td>
+              <td>Filter nested AABB false positive</td>
+              <td>Broad <code>OVERLAP(3)</code> → Narrow <code>CLEAR</code> (<code>pxr-TriangleMesh-Exact</code>)</td>
+              <td><span class="dsx-badge is-pass">CLEAR</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-05 Rear Door vs Rear Manifold</strong></td>
+              <td>Catch true penetration without Play</td>
+              <td>Broad <code>OVERLAP(1)</code> → Narrow <code>CLASH(1)</code> (<code>PRT_DOOR_REAR_PANEL/Mesh</code> ↔ <code>PRT_MANIFOLD_REAR_BRACKET/Mesh</code>)</td>
+              <td><span class="dsx-badge is-clash">CLASH (1)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="evidence-grid reveal">
+        <button class="evidence-card" type="button" data-lightbox="assets/dsx/04_ui_feature_audit_c01_c04_pass.jpg" data-caption="Live USD Composer capture verifying C-01 through C-04 feature constraints all PASS">
+          <span class="card-kicker">FEATURE PASS CAPTURE</span>
+          <strong>C-01 ~ C-04 All-PASS Capture</strong>
+          <small>Live Datum, 2U envelope, 2.000 mm shell &amp; QD coaxial readout</small>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence-modal="evidence-audit-report" data-modal-title="DSX_V2_AUDIT_REPORT.MD &amp; LC_RACK_FEATURE_SPEC.MD">
+          <span class="card-kicker">MARKDOWN SPEC &amp; REPORT</span>
+          <strong>VIEW FULL AUDIT REPORT (.MD)</strong>
+          <small>Inspect complete dsx_v2_audit_report.md &amp; lc_rack_feature_spec.md tables</small>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="mep" aria-labelledby="mep-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">05 / 3-LAYER MEP POD &amp; POINTINSTANCER</p><h2 id="mep-title">Parametric 3-layer Pod reconstruction from 2D MEP</h2></div>
+        <p>Assembled natively in Omniverse using OpenUSD PointInstancer and Sdf.Reference anchored to Finished Floor Level (FFL Y = 0).</p>
+      </div>
+      <div class="dsx-mep-layers reveal">
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 1 · PLENUM · Y = -800 ~ 0 mm</span>
+          <h3>Raised Floor Plenum</h3>
+          <p>Populates a 12 × 10 raised floor grid via <code>UsdGeom.PointInstancer</code>, automatically assigning solid vs. cold-aisle perforated airflow tiles.</p>
+          <ul class="dsx-mep-specs">
+            <li>Tiles: 120 instances (600 × 600 × 40 mm)</li>
+            <li>Subfloor: Y = -800 mm concrete slab</li>
+            <li>Chilled Water: Ø150 mm · BOP = -650 mm</li>
+          </ul>
+        </article>
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 2 · WHITE SPACE · Y = 0 ~ 2100 mm</span>
+          <h3>Rack Rows &amp; In-Row CDUs</h3>
+          <p>Assembles dual face-to-face rows (RowA_North / RowB_South) via <code>Sdf.Reference</code> to Stage 2 Creo racks, flanked by In-Row CDUs and coolant headers.</p>
+          <ul class="dsx-mep-specs">
+            <li>Racks: 8 referenced (600 × 2100 × 1200 mm)</li>
+            <li>Cold Aisle: 1200 mm (Pitch 620 mm)</li>
+            <li>CDU / Headers: 2 units · Ø60 mm @ Y = 2250 mm</li>
+          </ul>
+        </article>
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 3 · OVERHEAD · Y = 2700 ~ 3200 mm</span>
+          <h3>Power Busway &amp; Cable Trays</h3>
+          <p>Places overhead power busways and fiber cable trays above both rows, parameterized via live Kit 109 sliders for cold-aisle width and busway BOP.</p>
+          <ul class="dsx-mep-specs">
+            <li>Power Busway: 180 × 140 mm · BOP 2700 mm</li>
+            <li>Fiber Tray: 320 × 80 mm · BOP 2900 mm</li>
+            <li>Config Source: mep_dsx_liquid_cooling.json</li>
+          </ul>
+        </article>
+      </div>
+      <div class="dsx-dual-media reveal">
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/01_dsx_pod_hero_clean.png" data-caption="Clean 3-layer DSX Pod overview: overhead busways, 8 referenced racks + 2 CDUs, and subfloor chilled water headers" aria-label="Enlarge 3-layer DSX Pod overview">
+          <img src="assets/dsx/01_dsx_pod_hero_clean.png" alt="Isometric view of the 3-layer NVIDIA DSX liquid-cooled Pod" loading="lazy">
+          <span class="zoom-hint">POD OVERVIEW ↗</span>
+        </button>
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/03_ui_mep_pod_builder.jpg" data-caption="Omniverse USD Composer window showing DSX Liquid Cooling Inspector v2 MEP Parametric Pod Builder" aria-label="Enlarge USD Composer MEP Pod Builder UI capture">
+          <img src="assets/dsx/03_ui_mep_pod_builder.jpg" alt="USD Composer window with MEP Parametric Pod Builder sliders and 8 Creo racks" loading="lazy">
+          <span class="zoom-hint">COMPOSER UI ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="telemetry" aria-labelledby="telemetry-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">06 / KIT 109 EXTENSION &amp; LIVE TELEMETRY</p><h2 id="telemetry-title">Custom Kit 109 Extension &amp; emissive thermal telemetry</h2></div>
+        <p>A four-in-one inspector docking MEP generation, rack articulation, geometry clash auditing, and live thermal/power telemetry inside USD Composer.</p>
+      </div>
+      <div class="dsx-feature-grid">
+        <div class="reveal">
+          <div class="dsx-video-frame">
+            <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/06_ui_thermal_telemetry_kpi.jpg" aria-label="DSX Liquid Cooling Inspector v2 live thermal heatmap and Load Spike rotation demo video">
+              <source src="assets/dsx/dsx_tele.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            <div class="dsx-video-bar"><span>LIVE THERMAL HEATMAP &amp; LOAD SPIKE</span><span>AUTOPLAY · LOOP</span></div>
+          </div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">MY_COMPANY.DSX_LC_INSPECTOR</p>
+          <h3>Custom dsx:telemetry:* attributes &amp; lossless restore</h3>
+          <p>Reads <code>rack_telemetry.json</code> to author per-rack <code>dsx:telemetry:*</code> USD attributes (kW, inlet/outlet °C, GPU %) and binds a 30–65 °C Blue→Green→Yellow→Red emissive heatmap on each rack root via <code>strongerThanDescendants</code>.</p>
+          <div class="dsx-telemetry-legend" aria-label="Thermal heatmap temperature scale">
+            <div class="dsx-telemetry-legend-head"><span>OMNIPBR EMISSIVE RAMP</span><span>CRITICAL ≥ 58.0 °C (EMISSION 3.5)</span></div>
+            <div class="dsx-telemetry-bar"></div>
+            <div class="dsx-telemetry-stops"><span>30.0 °C Cool</span><span>42.2 °C Healthy</span><span>53.8 °C Warn</span><span>65.0 °C Critical</span></div>
+          </div>
+          <div class="spec-list">
+            <div><span>Pod ID / PUE</span><b>DSX-POD-01 · PUE 1.08</b></div>
+            <div><span>Total IT Load</span><b>792.0 kW (8 Racks)</b></div>
+            <div><span>CDU Primary Loop</span><b>32.0 °C → 44.5 °C · 185.0 LPM</b></div>
+            <div><span>Restore mode</span><b>RemoveProperty("material:binding")</b></div>
+          </div>
+          <button class="text-link" type="button" data-evidence-modal="evidence-telemetry-table" data-modal-title="DSX-POD-01 — 8-RACK THERMAL &amp; POWER TELEMETRY DATA">VIEW 8-RACK TELEMETRY DATA <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="challenges" aria-labelledby="challenges-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">07 / TECHNICAL DECISIONS</p><h2 id="challenges-title">Key OpenUSD engineering decisions</h2></div>
+        <p>Every architectural choice enforces reproducibility, zero residual overrides, and strict separation from read-only source MCAD files.</p>
+      </div>
+      <div class="challenge-grid reveal">
+        <article><span>01</span><h3>Sublayer De-Instancing &amp; Y-Up Normalization</h3><p>CAD Converter defaults STEP exports to Z-up with read-only instanceable=true prototypes. Our Sublayer pipeline recursively de-instances rack subtrees and enforces Y-up without mutating source CAD files.</p></article>
+        <article><span>02</span><h3>Convex Decomposition vs. Convex Hull</h3><p>convexHull encloses the hollow rack interior as a solid hull, destabilizing the 2U server via initial penetration on Play. Using convexDecomposition with TGS solver and L²-scaled mm angular drive gains preserves internal clearance and stable articulation.</p></article>
+        <article><span>03</span><h3>Broad-Phase AABB + Exact Narrow-Phase Mesh</h3><p>Pure AABB checks falsely flag servers nested inside hollow frames. Pairing UsdGeom.BBoxCache broad-phase filtering with overlap_mesh / Möller–Trumbore triangle intersection eliminates false positives without running simulation Play.</p></article>
+        <article><span>04</span><h3>Ancestor Material Override &amp; Lossless Restore</h3><p>Thermal mode binds emissive shaders on each rack root using strongerThanDescendants; restoring calls RemoveProperty("material:binding") instead of authoring a block, instantly recovering all child OmniPBR materials.</p></article>
+      </div>
+    </section>
+
+    <section class="section appendix-section" id="downloads" aria-labelledby="download-title">
+      <div class="appendix-copy reveal">
+        <p class="section-index">08 / TECHNICAL APPENDIX</p>
+        <h2 id="download-title">Dive deeper into the Python modules &amp; USD layers?</h2>
+        <p>Core audit measurements, architecture diagrams, and telemetry logs are documented above. Complete Kit 109 Extension source code and sample USD layers are available on request.</p>
+      </div>
+      <a class="button ghost reveal" href="mailto:ian90315@gmail.com?subject=DSX%20Liquid-Cooled%20AI%20Pod%20Technical%20Appendix">Request technical appendix <span>↗</span></a>
+    </section>
+
+    <nav class="case-nav" aria-label="Case navigation">
+      <a href="index-en.html#work">← All four cases</a>
+      <a href="omni-mini-factory-en.html">Next case: 02 Omni Mini Factory →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><p><strong>DSX LIQUID-COOLED AI POD</strong><br>Native Creo AP242 to OpenUSD Digital Twin</p></div>
+    <a href="mailto:ian90315@gmail.com">ian90315@gmail.com ↗</a>
+    <a class="page-top-link" href="#top" aria-label="Back to page top">PAGE TOP ↑</a>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged image view">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close image">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <dialog class="lightbox dsx-modal" data-evidence-dialog aria-label="Engineering evidence view">
+    <div class="dsx-modal-shell">
+      <div class="dsx-modal-head">
+        <h3 data-evidence-title>ENGINEERING EVIDENCE</h3>
+        <button type="button" class="lightbox-close" data-dialog-close aria-label="Close dialog">×</button>
+      </div>
+      <div class="dsx-modal-body" data-evidence-body></div>
+    </div>
+  </dialog>
+
+  <template id="evidence-stage-mdl">
+    <p class="dsx-modal-note">Verified USD stage hierarchy and shader definitions parsed directly by <code>verify_feature_and_clash.py</code>, <code>setup_lc_rack_physics.py</code>, and <code>apply_industrial_mdl.py</code>.</p>
+    <h4 class="dsx-modal-subhead">Creo 19-Product USD Prim Tree (Y-Up · metersPerUnit = 0.001)</h4>
+    <pre class="dsx-pre">/asm_lc_rack_root_asm
+└─ ASM_LC_RACK_ROOT_ASM
+   ├─ ASM_RACK_FRAME                  [Static Collider: convexDecomposition · 30 mm hollow]
+   ├─ ASM_DOOR_FRONT                  [RigidBody 15.0 kg · convexHull · FrontDoor_RevoluteJoint]
+   ├─ ASM_DOOR_REAR                   [RigidBody 15.0 kg · convexHull · RearDoor_RevoluteJoint]
+   │  └─ PRT_DOOR_REAR_PANEL/Mesh
+   ├─ ASM_MANIFOLD_REAR               [Static Collider: convexDecomposition]
+   │  ├─ PRT_MANIFOLD_MAINPIPE_SUPPLY
+   │  ├─ PRT_MANIFOLD_MAINPIPE_RETURN
+   │  ├─ PRT_MANIFOLD_QD_NOZZLES      (PRT_MANIFOLD_QD_NOZZLE_SUPPLY / _RETURN)
+   │  └─ PRT_MANIFOLD_REAR_BRACKET/Mesh
+   ├─ ASM_SERVER_2U_LC                [RigidBody 25.0 kg · convexDecomposition · Server2U_PrismaticJoint]
+   │  ├─ PRT_CHASSIS_SHELL_2MM        (2.00 mm 6-face shell · 440.00 × 88.90 × 800.00 mm)
+   │  └─ PRT_REAR_QD_PORTS            (PRT_REAR_QD_PORT_SUPPLY / _RETURN)
+   └─ Joints                          (FrontDoor_RevoluteJoint, RearDoor_RevoluteJoint, Server2U_PrismaticJoint)
+/Looks                                (4 OmniPBR.mdl + UsdPreviewSurface shaders)
+/PhysicsScene                         (Gravity Y = -9810.0 mm/s², TGS + CCD)</pre>
+
+    <h4 class="dsx-modal-subhead">Rule-Bound OmniPBR.mdl Material Parameters</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>Material Name</th><th>Target Pattern</th><th>Base Color (RGB)</th><th>Roughness / Metallic</th><th>Opacity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Mat_Rack_Frame_PowderCoat</code></td><td><code>*Rack_Frame*, *Frame_Body*</code></td><td><code>(0.06, 0.065, 0.075)</code></td><td><code>0.65 / 0.80</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Manifold_Stainless</code></td><td><code>*Manifold*, *QD*</code></td><td><code>(0.78, 0.80, 0.84)</code></td><td><code>0.15 / 0.95</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Chassis_Galvanized</code></td><td><code>*Chassis_Shell*, *Server_2U*</code></td><td><code>(0.64, 0.67, 0.70)</code></td><td><code>0.35 / 0.85</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Door_TintedGlass</code></td><td><code>*Door*</code></td><td><code>(0.12, 0.18, 0.24)</code></td><td><code>0.08 / 0.05</code></td><td><code>0.45 (Enabled)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <template id="evidence-audit-report">
+    <p class="dsx-modal-note">Source: <code>dsx_v2_audit_report.md</code> (Stage <code>lc_rack_physics_convexDecomposition.usda</code>, Geometry-Only mode without Play). Tolerance thresholds from <code>lc_rack_feature_spec.md</code> (v2.0).</p>
+    <h4 class="dsx-modal-subhead">1. CAD Feature &amp; Alignment Constraints (C-01 ~ C-04)</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>Code</th><th>Check Item</th><th>Status</th><th>Measured</th><th>Requirement</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>C-01</code></td><td>Rack Bottom Datum (FFL Y=0)</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>Min Y = 0.000 mm (err=0.000 mm)</code></td><td><code>0.00 ± 0.50 mm</code></td><td><code>/asm_lc_rack_root_asm/ASM_LC_RACK_ROOT_ASM/ASM_RACK_FRAME</code></td></tr>
+          <tr><td><code>C-02</code></td><td>2U Server Chassis Envelope</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>440.00 W × 88.90 H × 800.00 D mm</code></td><td><code>440.00 × 88.90 (2U) × 800.00 ± 0.50 mm</code></td><td><code>1U=44.45 mm → 2U=88.90 mm</code></td></tr>
+          <tr><td><code>C-03</code></td><td>2U Chassis Shell Thickness</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>avg=2.000 mm (max_err=0.000 mm)</code></td><td><code>2.00 ± 0.15 mm</code></td><td>Left (-X)=2.00mm, Right (+X)=2.00mm, Bottom (-Y)=2.00mm, Top (+Y)=2.00mm, Back (-Z)=2.00mm, Front (+Z)=2.00mm</td></tr>
+          <tr><td><code>C-04.1</code></td><td>QD Coaxial: Supply QD</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>radial=0.000 mm (dX=0.00, dY=0.00, Z_gap=15.0 mm)</code></td><td><code>≤ 1.00 mm</code></td><td>Port(200.0, 1044.5) vs Nozzle(200.0, 1044.4)</td></tr>
+          <tr><td><code>C-04.2</code></td><td>QD Coaxial: Return QD</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>radial=0.050 mm (dX=0.00, dY=0.05, Z_gap=15.0 mm)</code></td><td><code>≤ 1.00 mm</code></td><td>Port(160.0, 1044.5) vs Nozzle(160.0, 1044.4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="dsx-modal-subhead">2. Two-Phase Geometry Clash Audit (C-05: Broad-phase AABB → Narrow-phase Mesh)</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>Audit Pair</th><th>Broad-phase (BBoxCache)</th><th>Narrow-phase (Mesh)</th><th>Engine</th><th>Penetrating Meshes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rear Door vs Rear Manifold (Bracket Clash Target)</td><td><span class="dsx-badge is-overlap">OVERLAP (1 pair)</span></td><td><span class="dsx-badge is-clash">CLASH (1 pair)</span></td><td><code>pxr-TriangleMesh-Exact</code></td><td><code>PRT_DOOR_REAR_PANEL/Mesh</code> ↔ <code>PRT_MANIFOLD_REAR_BRACKET/Mesh</code></td></tr>
+          <tr><td>2U Server vs Hollow Rack Frame (AABB vs Mesh)</td><td><span class="dsx-badge is-overlap">OVERLAP (3 pairs)</span></td><td><span class="dsx-badge is-pass">CLEAR (AABB filtered)</span></td><td><code>pxr-TriangleMesh-Exact</code></td><td>—</td></tr>
+          <tr><td>Front Door vs Rack Frame (3mm Clearance)</td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><code>None (Broad-phase clear)</code></td><td>—</td></tr>
+          <tr><td>2U Server vs Rear Manifold (Blind-Mate Gap)</td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><code>None (Broad-phase clear)</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <template id="evidence-telemetry-table">
+    <p class="dsx-modal-note">Source: <code>rack_telemetry.json</code> base snapshot (Total IT Load <code>792.0 kW</code>, PUE <code>1.08</code>, CDU loop <code>32.0 °C → 44.5 °C</code> at <code>185.0 LPM</code>). Thresholds: <code>WARNING ≥ 50.0 °C</code>, <code>CRITICAL ≥ 58.0 °C</code> or <code>&gt; 120.0 kW</code>. Note: the live demo clip (<code>dsx_tele.mp4</code>) shows toggling the heatmap, rotating hotspots via <code>Simulate Load Spike</code> (to <code>RowA_North/DSX_LC_Rack_02</code> at <code>63.8 °C / 129.5 kW</code> and <code>RowB_South/DSX_LC_Rack_03</code> at <code>53.5 °C / 116.2 kW</code>), and restoring industrial MDL losslessly.</p>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>Rack Prim Path (Base Snapshot)</th><th>Power (kW)</th><th>Inlet → Outlet (°C)</th><th>GPU Util</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>RowA_North/DSX_LC_Rack_01</code></td><td><code>68.5 kW</code></td><td><code>31.8 °C → 34.2 °C</code></td><td><code>54%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_02</code></td><td><code>96.4 kW</code></td><td><code>32.1 °C → 41.8 °C</code></td><td><code>78%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_03</code></td><td><code>116.2 kW</code></td><td><code>32.5 °C → 53.5 °C</code></td><td><code>93%</code></td><td><span class="dsx-badge is-overlap">WARNING</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_04</code></td><td><code>103.8 kW</code></td><td><code>32.2 °C → 44.6 °C</code></td><td><code>84%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_01</code></td><td><code>98.0 kW</code></td><td><code>32.0 °C → 42.5 °C</code></td><td><code>80%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_02</code></td><td><code>129.5 kW</code></td><td><code>33.4 °C → 63.8 °C</code></td><td><code>99%</code></td><td><span class="dsx-badge is-clash">CRITICAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_03</code></td><td><code>107.6 kW</code></td><td><code>32.3 °C → 46.2 °C</code></td><td><code>86%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_04</code></td><td><code>72.0 kW</code></td><td><code>31.9 °C → 35.6 °C</code></td><td><code>58%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+</body>
+</html>

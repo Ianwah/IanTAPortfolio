@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NVIDIA DSX 液冷資料中心數位孿生：Creo STEP AP242 原生直轉 OpenUSD、凹槽物理、.md 薄殼與兩階段幾何干涉檢核、三層 MEP 機房與 Kit 109 即時熱電監控。">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>DSX Liquid-Cooled AI Pod — NVIDIA DSX 液冷機房數位孿生</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="umber-theme.css?v=20261130-4">
+  <link rel="stylesheet" href="type-scale.css">
+  <link rel="stylesheet" href="dsx-case.css?v=20261130-2">
+  <script src="dsx-case.js?v=20261130-2" defer></script>
+  <script src="viewport-preview.js?v=20261130-3" defer></script>
+</head>
+<body class="omni-case-page dsx-case-page">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="回到頁首">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>DSX LIQUID-COOLED POD</strong><small>TECHNICAL ART CASE STUDY</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">開啟選單</span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="主要導覽" data-nav>
+      <a class="portfolio-home-link" href="index.html">作品首頁</a>
+      <div class="case-section-nav" aria-label="案例閱讀進度">
+        <a href="#pipeline" data-section-nav="pipeline">流程</a><a href="#mcad" data-section-nav="mcad">MCAD 與物理</a><a href="#audit" data-section-nav="audit">干涉驗收</a><a href="#mep" data-section-nav="mep">機房與熱圖</a>
+      </div>
+      <a class="lang-switch" href="dsx-liquid-cooling-en.html" lang="en" hreflang="en">EN</a>
+      <a class="nav-cta" href="#downloads">技術附錄</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> CASE 01 · NVIDIA DSX · 原生 CAD-TO-USD · 液冷機房數位孿生</p>
+        <h1 id="hero-title">DSX Liquid-Cooled AI Pod</h1>
+        <p class="hero-lede">從 Creo 原生 STEP AP242 總成端到端直轉 OpenUSD，在 Omniverse Kit 109 內以非破壞性 Sublayer 完成工業材質綁定、凹槽碰撞與機構關節設定、機器可讀 .md 特徵與兩階段純幾何干涉檢核，並由 2D MEP 配置一鍵生成三層液冷機房與即時熱電監控熱圖。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#pipeline">檢視完整管線 <span aria-hidden="true">↓</span></a>
+          <a class="button ghost" href="#audit">查看干涉驗收證據 ↓</a>
+        </div>
+        <ul class="tool-list" aria-label="使用工具">
+          <li>Creo</li>
+          <li>STEP AP242</li>
+          <li>OpenUSD (pxr)</li>
+          <li>Omniverse Kit 109</li>
+          <li>UsdPhysics / PhysX</li>
+          <li>Python 3.12</li>
+        </ul>
+      </div>
+      <div class="hero-media reveal">
+        <div class="media-topline"><span>NATIVE OPENUSD / 3-LAYER MEP POD</span><span>FFL Y=0 · mm</span></div>
+        <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/01_dsx_pod_hero_clean.png" aria-label="NVIDIA DSX 液冷機房數位孿生端到端演示影片">
+          <source src="assets/dsx/dsx_demo_v2.mp4" type="video/mp4">
+          您的瀏覽器不支援影片播放。
+        </video>
+        <div class="media-caption"><span class="live-dot"></span><span>Creo AP242 → OpenUSD → Kit 109 Telemetry</span><span>AUTOPLAY · LOOP</span></div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="專案實測量化成果">
+      <div class="metric"><strong>CAD → USD</strong><span>Creo STEP AP242 原生直轉 OpenUSD</span></div>
+      <div class="metric"><strong>2.000 mm</strong><span>六面薄殼實測（最大誤差 0.000 mm）</span></div>
+      <div class="metric"><strong>≤ 0.05 mm</strong><span>雙路盲插 QD 接頭同軸偏心驗收</span></div>
+      <div class="metric"><strong>120 + 8</strong><span>PointInstancer 地板磚與雙排液冷機櫃</span></div>
+      <div class="metric metric-pass"><strong>792.0 kW</strong><span>總 IT 負載與 63.8 °C 過熱熱圖告警</span></div>
+    </section>
+
+    <section class="section" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">01 / PIPELINE</p><h2 id="pipeline-title">從 CAD 端到端直轉的 OpenUSD 管線</h2></div>
+        <p>從 Creo 原生幾何精度出發，透過非破壞性 Sublayer、規格驅動幾何驗收與 Kit 109 擴充面板串接三層機房與熱電監控。</p>
+      </div>
+      <div class="pipeline-tabs dsx-tabs-4 reveal" role="tablist" aria-label="DSX 管線步驟">
+        <button class="pipeline-tab is-active" type="button" role="tab" aria-selected="true" data-pipeline="0"><b>01</b><span>Creo AP242<small>Native MCAD source</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="1"><b>02</b><span>Sublayer MDL &amp; Physics<small>De-instance &amp; cavity</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="2"><b>03</b><span>.md Spec &amp; Clash Audit<small>No-Play verification</small></span></button>
+        <button class="pipeline-tab" type="button" role="tab" aria-selected="false" data-pipeline="3"><b>04</b><span>3-Layer MEP &amp; Telemetry<small>Kit 109 Extension</small></span></button>
+      </div>
+      <div class="pipeline-detail reveal" data-pipeline-detail>
+        <div>
+          <span class="detail-label">STEP 01</span>
+          <h3>Creo 原生 STEP AP242 建模</h3>
+          <p>於 Creo 採用 mmns_abs 公制精度與底部中心 CSYS_OMNIVERSE_DATUM（Y-up、+Z 朝前）建立 19 個組件階層，包含 30 mm 中空機櫃框、2.00 mm 封閉薄殼 2U 機箱（BREP_WITH_VOIDS）與後側 Ø40 mm 液冷分歧管。</p>
+        </div>
+        <ul>
+          <li>19 個 Creo 原生組件（STEP AP242 直轉）</li>
+          <li>600 × 2100 × 1200 mm 機櫃框（30 mm 凹槽）</li>
+          <li>2.00 mm 封閉薄殼 2U 液冷機箱 + 盲插 QD</li>
+        </ul>
+      </div>
+      <button class="dsx-diagram-frame reveal" type="button" data-svg-lightbox="#dsx-pipeline-svg" data-modal-title="DSX END-TO-END OPENUSD PIPELINE" aria-label="放大檢視 DSX 端到端管線架構圖">
+        <svg id="dsx-pipeline-svg" viewBox="0 0 1120 300" role="img" aria-label="Creo STEP AP242 到 OpenUSD Sublayer、.md 特徵驗收、三層 MEP 機房與熱電監控架構圖">
+          <defs>
+            <marker id="dsx-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <text x="16" y="24" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="2">END-TO-END CAD-TO-USD ARCHITECTURE · DIRECT STEP AP242 EXPORT · METERSPERUNIT = 0.001 (MM) · Y-UP</text>
+
+          <!-- Stage 1 -->
+          <rect x="16" y="48" width="242" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="32" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 01 · CREO</text>
+          <text x="32" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">Native STEP AP242</text>
+          <line x1="32" y1="112" x2="242" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="32" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 19-product CAD assembly</text>
+          <text x="32" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 30 mm hollow rack frame</text>
+          <text x="32" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 2.00 mm shelled 2U chassis</text>
+          <text x="32" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Ø40 mm manifold &amp; QD</text>
+
+          <line x1="258" y1="135" x2="294" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 2 -->
+          <rect x="296" y="48" width="250" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="312" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 02 · SUBLAYERS</text>
+          <text x="312" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">MDL &amp; Cavity Physics</text>
+          <line x1="312" y1="112" x2="530" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="312" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• deinstance_subtree() + Y-up</text>
+          <text x="312" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 4 OmniPBR.mdl rule bindings</text>
+          <text x="312" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• ConvexDecomposition cavity</text>
+          <text x="312" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 2 Revolute + 1 Prismatic</text>
+
+          <line x1="546" y1="135" x2="582" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 3 -->
+          <rect x="584" y="48" width="250" height="174" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1"/>
+          <text x="600" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 03 · NO-PLAY QA</text>
+          <text x="600" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">.md Spec &amp; Clash Audit</text>
+          <line x1="600" y1="112" x2="818" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="600" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-01 Datum: Min Y = 0.000 mm</text>
+          <text x="600" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-03 Shell: avg 2.000 mm</text>
+          <text x="600" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• C-04 QD offset ≤ 0.050 mm</text>
+          <text x="600" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Broad AABB → Narrow Mesh</text>
+
+          <line x1="834" y1="135" x2="870" y2="135" stroke="var(--text)" stroke-width="1.3" marker-end="url(#dsx-arrow)"/>
+
+          <!-- Stage 4 -->
+          <rect x="872" y="48" width="232" height="174" fill="var(--panel)" stroke="var(--text)" stroke-width="1.3"/>
+          <text x="888" y="74" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="10" letter-spacing="1.5">STAGE 04 · KIT 109</text>
+          <text x="888" y="98" fill="var(--text)" font-family="Inter,Noto Sans TC,sans-serif" font-size="15" font-weight="600">MEP Pod &amp; Telemetry</text>
+          <line x1="888" y1="112" x2="1088" y2="112" stroke="var(--line)" stroke-width="1"/>
+          <text x="888" y="134" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 120 PointInstancer tiles</text>
+          <text x="888" y="156" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 8 Ref racks + 2 In-Row CDUs</text>
+          <text x="888" y="178" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• 792.0 kW / PUE 1.08 heatmap</text>
+          <text x="888" y="200" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">• Lossless MDL Restore</text>
+
+          <!-- Bottom spec inputs -->
+          <rect x="16" y="244" width="1088" height="40" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+          <text x="32" y="268" fill="var(--muted)" font-family="SFMono-Regular,Consolas,monospace" font-size="11">MACHINE-READABLE INPUTS:  lc_rack_feature_spec.md (v2.0)   ·   mep_dsx_liquid_cooling.json (3-Layer Pod)   ·   rack_telemetry.json (DSX-POD-01)</text>
+        </svg>
+        <span class="zoom-hint">點擊放大 ↗</span>
+      </button>
+    </section>
+
+    <section class="section alt-section" id="mcad" aria-labelledby="mcad-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">02 / NATIVE MCAD &amp; SUBLAYERS</p><h2 id="mcad-title">非破壞性 OpenUSD 分層合成與材質自動化</h2></div>
+        <p>原始 Creo STEP 轉檔檔保持唯讀不動；所有材質覆寫、座標正規化與物理屬性皆透過 Sublayer Stack 逐層疊加。</p>
+      </div>
+      <div class="dsx-layer-grid">
+        <div class="dsx-layer-stack reveal" aria-label="OpenUSD 非破壞性 Sublayer 堆疊結構">
+          <div class="dsx-layer-card">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 03 · STRONGEST OPINION</span><span class="dsx-layer-badge">UsdPhysics / TGS</span></div>
+            <h3>lc_rack_physics_convexDecomposition.usda</h3>
+            <p>寫入 <code>/PhysicsScene</code>（<code>9810.0 mm/s²</code> 重力與 TGS 求解器）、機櫃 <code>convexDecomposition</code> 凹槽碰撞、門板/2U 剛體與三大關節。</p>
+          </div>
+          <div class="dsx-layer-arrow"><span>subLayers ↓</span><span>OVERRIDE LAYER</span></div>
+          <div class="dsx-layer-card">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 02 · MATERIAL &amp; AXIS</span><span class="dsx-layer-badge">UsdShade / OmniPBR</span></div>
+            <h3>lc_rack_shaded.usda</h3>
+            <p>透過 <code>rack_prim_resolver.py</code> 確保將 CAD Converter 預設 <code>Z-up</code> 校正為 <code>Y-up</code>，執行 <code>deinstance_subtree()</code> 解實例化，並以 <code>strongerThanDescendants</code> 綁定 4 組工業 <code>OmniPBR.mdl</code>。</p>
+          </div>
+          <div class="dsx-layer-arrow"><span>subLayers ↓</span><span>READ-ONLY CAD</span></div>
+          <div class="dsx-layer-card is-base">
+            <div class="dsx-layer-top"><span class="dsx-layer-tag">SUBLAYER 01 · CREO SOURCE (UNTOUCHED)</span><span class="dsx-layer-badge">STEP AP242</span></div>
+            <h3>asm_lc_rack_root_asm.usd</h3>
+            <p>Creo 原生 19 組件總成，採 <code>mmns_abs</code> 公制基準與底部中心 <code>CSYS_OMNIVERSE_DATUM</code>，完整保留工程階層與 B-Rep 精確尺寸。</p>
+          </div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">RACK_PRIM_RESOLVER.PY</p>
+          <h3>相容 Creo 大寫階層與原型解實例化</h3>
+          <p>Omniverse CAD Converter 匯入 STEP 後，預設將零件封裝為唯讀 <code>instanceable=true</code> 原型並寫入 <code>upAxis="Z"</code>。共用解析器同時相容 Creo 原生全大寫 <code>_ASM</code> 階層與 Proxy USD，確保幾何零旋轉、直接貼齊地板 <code>Y = 0</code>。</p>
+          <div class="spec-list">
+            <div><span>Shared resolver</span><b>rack_prim_resolver.py</b></div>
+            <div><span>Stage orientation</span><b>Z-up → Y-up (no rotation)</b></div>
+            <div><span>Unit scale</span><b>metersPerUnit = 0.001 (mm)</b></div>
+            <div><span>Shader stack</span><b>4 OmniPBR.mdl + PreviewSurface</b></div>
+          </div>
+          <button class="text-link" type="button" data-evidence-modal="evidence-stage-mdl" data-modal-title="STAGE &amp; LAYER EVIDENCE — PRIM TREE &amp; OMNIPBR SPECS">STAGE &amp; LAYER EVIDENCE <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="physics" aria-labelledby="physics-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">03 / CAVITY PHYSICS &amp; ARTICULATION</p><h2 id="physics-title">中空凹槽碰撞對比與三關節機構綁定</h2></div>
+        <p>機櫃內部具 540 × 2040 mm 淨空凹槽；正確選擇物理近似演算法是 2U 伺服器滑軌能否正常作動的關鍵。</p>
+      </div>
+      <div class="dsx-feature-grid">
+        <div class="reveal">
+          <div class="dsx-video-frame">
+            <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/02_clash_viewport_clean.png" aria-label="機櫃中空凹槽 ConvexDecomposition 碰撞線框與三組機構關節即時作動影片">
+              <source src="assets/dsx/dsx_lc.mp4" type="video/mp4">
+              您的瀏覽器不支援影片播放。
+            </video>
+            <div class="dsx-video-bar"><span>CAVITY COLLIDERS &amp; 3 ARTICULATED JOINTS</span><span>AUTOPLAY · LOOP</span></div>
+          </div>
+          <p class="dsx-media-caption">實機物理作動演示：綠／洋紅色線框呈現保留 30 mm 機櫃壁厚之 <code>ConvexDecomposition</code> 凹槽碰撞體，搭配前後門旋轉鉸鏈（<code>-110° ~ 0°</code>）與 2U 伺服器滑軌（<code>0 ~ 750 mm</code>）三關節屬性。</p>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">SETUP_LC_RACK_PHYSICS.PY</p>
+          <h3>以 Convex Decomposition 保留中空內腔淨空</h3>
+          <p>若對中空機櫃外框套用 <code>convexHull</code>，凸包會將機櫃內部空腔包覆為實心體積，啟動模擬瞬間因初始穿透排斥力導致 25.0 kg 的 2U 伺服器剛體失穩；改採 <code>convexDecomposition</code> 則可精準保留內部淨空，確保滑軌平順作動。</p>
+          <p>腳本並從 CAD World Transform 自動反算各子組件的 <code>localPos0</code> 與世界對齊 <code>localRot0/1</code>，讓旋轉與滑動軸在 <code>mm</code> 尺度與 TGS 求解器下維持穩定力學增益。</p>
+          <div class="spec-list">
+            <div><span>Solver / CCD</span><b>TGS · enableCCD = True</b></div>
+            <div><span>Rack frame wall</span><b>30 mm (540 × 2040 mm cavity)</b></div>
+            <div><span>Dynamic masses</span><b>Doors 15.0 kg · 2U Server 25.0 kg</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-cards reveal">
+        <div class="detail-card"><span>01 / REVOLUTE JOINT</span><strong>FrontDoor_RevoluteJoint</strong><small>Y 軸旋轉 -110° ~ 0°；左側鉸鏈原點 X = -300 mm，向 +Z 外開。</small></div>
+        <div class="detail-card"><span>02 / REVOLUTE JOINT</span><strong>RearDoor_RevoluteJoint</strong><small>Y 軸旋轉 -110° ~ 0°；右側鉸鏈原點 X = +300 mm，向 -Z 外開。</small></div>
+        <div class="detail-card"><span>03 / PRISMATIC JOINT</span><strong>Server2U_PrismaticJoint</strong><small>Z 軸線性滑軌 0 ~ +750 mm；啟用 collisionEnabled 驗證凹槽淨空。</small></div>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="audit" aria-labelledby="audit-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">04 / SPEC-DRIVEN .MD &amp; TWO-PHASE CLASH</p><h2 id="audit-title">不按 Play 的特徵驗收與兩階段幾何干涉</h2></div>
+        <p>由機器可讀 lc_rack_feature_spec.md 定義公差門檻，以純幾何演算法同時完成製造特徵量測與干涉精篩。</p>
+      </div>
+      <div class="comparison-card reveal">
+        <div class="comparison-header"><span><i class="clean-dot"></i> BROAD-PHASE · USDGEOM.BBOXCACHE (AABB)</span><span><i class="missing-dot"></i> NARROW-PHASE · EXACT MESH CLASH (NO-PLAY)</span></div>
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/05_ui_two_phase_clash_detected.jpg" data-caption="兩階段純幾何干涉實機畫面：2U 機箱 Broad=AABB(3)→Narrow=CLEAR；後門支架精準檢出 Broad=AABB(1)→Narrow=CLASH(1)" aria-label="放大檢視兩階段純幾何干涉實機畫面">
+          <img src="assets/dsx/05_ui_two_phase_clash_detected.jpg" alt="USD Composer 視窗顯示後門與支架橘色穿透特寫，以及右側 Broad=AABB(1) Narrow=CLASH(1) 與 AABB(3) CLEAR 報表" loading="lazy">
+        </button>
+        <p><strong>為什麼必須做兩階段檢核？</strong> 2U 伺服器位於中空機櫃內部，單靠 AABB 包圍盒會出現 <code>AABB(3)</code> 重疊誤報；經第二階段三角網格精篩後成功判定 <code>CLEAR</code>，同時精準抓出後門玻璃與支架的真實穿透 <code>CLASH(1)</code>。</p>
+      </div>
+
+      <div class="dsx-table-wrap reveal">
+        <table class="dsx-audit-table">
+          <thead>
+            <tr>
+              <th>檢查項目</th>
+              <th>驗收規格門檻</th>
+              <th>實測結果</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>C-01 Datum 基準面</strong></td>
+              <td><code>0.00 ± 0.50 mm</code></td>
+              <td><code>Min Y = 0.000 mm (err=0.000 mm)</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-02 2U 包絡尺寸</strong></td>
+              <td><code>440.00 × 88.90 (2U) × 800.00 ± 0.50 mm</code></td>
+              <td><code>440.00 W × 88.90 H × 800.00 D mm</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-03 六面薄殼壁厚</strong></td>
+              <td><code>2.00 ± 0.15 mm</code>（0.05 mm 平面聚類）</td>
+              <td>六面皆 <code>2.00 mm</code>，<code>avg=2.000 mm (max_err=0.000 mm)</code></td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-04.1 / 04.2 盲插 QD</strong></td>
+              <td>徑向同軸誤差 <code>≤ 1.00 mm</code></td>
+              <td>Supply <code>0.000 mm</code> · Return <code>0.050 mm</code>（Z 間隙 <code>15.0 mm</code>）</td>
+              <td><span class="dsx-badge is-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-05 2U 伺服器 ↔ 機櫃框</strong></td>
+              <td>排除凹槽包圍盒誤報</td>
+              <td>Broad <code>OVERLAP(3)</code> → Narrow <code>CLEAR</code>（<code>pxr-TriangleMesh-Exact</code>）</td>
+              <td><span class="dsx-badge is-pass">CLEAR</span></td>
+            </tr>
+            <tr>
+              <td><strong>C-05 後門 ↔ 分歧管支架</strong></td>
+              <td>不按 Play 檢出實體穿透</td>
+              <td>Broad <code>OVERLAP(1)</code> → Narrow <code>CLASH(1)</code>（<code>PRT_DOOR_REAR_PANEL/Mesh</code> ↔ <code>PRT_MANIFOLD_REAR_BRACKET/Mesh</code>）</td>
+              <td><span class="dsx-badge is-clash">CLASH (1)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="evidence-grid reveal">
+        <button class="evidence-card" type="button" data-lightbox="assets/dsx/04_ui_feature_audit_c01_c04_pass.jpg" data-caption="C-01 至 C-04 CAD 特徵級工程約束全數 PASS 實機畫面">
+          <span class="card-kicker">FEATURE PASS CAPTURE</span>
+          <strong>C-01 ~ C-04 全綠燈實機畫面</strong>
+          <small>Datum / 2U / 2.000 mm 薄殼 / QD 同軸度實測截圖</small>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence-modal="evidence-audit-report" data-modal-title="DSX_V2_AUDIT_REPORT.MD &amp; LC_RACK_FEATURE_SPEC.MD">
+          <span class="card-kicker">MARKDOWN SPEC &amp; REPORT</span>
+          <strong>VIEW FULL AUDIT REPORT (.MD)</strong>
+          <small>檢視完整 dsx_v2_audit_report.md 與 lc_rack_feature_spec.md 實測表</small>
+          <span class="card-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="mep" aria-labelledby="mep-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">05 / 3-LAYER MEP POD &amp; POINTINSTANCER</p><h2 id="mep-title">從 2D MEP 配置生成三層液冷機房</h2></div>
+        <p>直接在 Omniverse 內以 OpenUSD 原生 PointInstancer 與 Sdf.Reference 依高程基準 FFL Y = 0 參數化組裝。</p>
+      </div>
+      <div class="dsx-mep-layers reveal">
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 1 · PLENUM · Y = -800 ~ 0 mm</span>
+          <h3>高架地板下層空間</h3>
+          <p>以 <code>UsdGeom.PointInstancer</code> 鋪設 12 × 10 高架地板磚，依冷通道 Z 範圍自動切換實心磚與藍色穿孔出風磚。</p>
+          <ul class="dsx-mep-specs">
+            <li>Tiles: 120 塊 (600 × 600 × 40 mm)</li>
+            <li>Subfloor: Y = -800 mm 結構樓板</li>
+            <li>Chilled Water: Ø150 mm · BOP = -650 mm</li>
+          </ul>
+        </article>
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 2 · WHITE SPACE · Y = 0 ~ 2100 mm</span>
+          <h3>機櫃列區與列間 CDU</h3>
+          <p>雙排面對面（RowA_North / RowB_South）以 <code>Sdf.Reference</code> 掛載 Stage 2 Creo 液冷機櫃，中央配置列間 CDU 與上下立管。</p>
+          <ul class="dsx-mep-specs">
+            <li>Racks: 8 座 (600 × 2100 × 1200 mm)</li>
+            <li>Cold Aisle: 1200 mm (Pitch 620 mm)</li>
+            <li>CDU / Headers: 2 座 · Ø60 mm @ Y = 2250 mm</li>
+          </ul>
+        </article>
+        <article class="dsx-mep-card">
+          <span class="dsx-mep-elev">LAYER 3 · OVERHEAD · Y = 2700 ~ 3200 mm</span>
+          <h3>頂部匯流排與光纖橋架</h3>
+          <p>於機櫃上方高程自動架設電力匯流排與光纖走線架，支援 Extension 面板即時調整冷通道寬度與 Busway BOP 高程。</p>
+          <ul class="dsx-mep-specs">
+            <li>Power Busway: 180 × 140 mm · BOP 2700 mm</li>
+            <li>Fiber Tray: 320 × 80 mm · BOP 2900 mm</li>
+            <li>Config Source: mep_dsx_liquid_cooling.json</li>
+          </ul>
+        </article>
+      </div>
+      <div class="dsx-dual-media reveal">
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/01_dsx_pod_hero_clean.png" data-caption="三層 MEP 機房無邊框全景：上層 Busway、中層 8 櫃 + 2 CDU、下層藍紅冰水幹管與 120 塊高架地板磚" aria-label="放大檢視三層 MEP 機房全景">
+          <img src="assets/dsx/01_dsx_pod_hero_clean.png" alt="NVIDIA DSX 三層液冷機房無邊框等角視圖" loading="lazy">
+          <span class="zoom-hint">POD OVERVIEW ↗</span>
+        </button>
+        <button class="image-frame" type="button" data-lightbox="assets/dsx/03_ui_mep_pod_builder.jpg" data-caption="Omniverse USD Composer 實機視窗與 DSX Liquid Cooling Inspector v2 MEP 生成面板" aria-label="放大檢視 USD Composer MEP 生成實機視窗">
+          <img src="assets/dsx/03_ui_mep_pod_builder.jpg" alt="USD Composer 視窗顯示 MEP Parametric Pod Builder 滑桿與 8 座 Creo 機櫃" loading="lazy">
+          <span class="zoom-hint">COMPOSER UI ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="telemetry" aria-labelledby="telemetry-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">06 / KIT 109 EXTENSION &amp; LIVE TELEMETRY</p><h2 id="telemetry-title">自訂 Kit 109 工具與即時熱電熱圖監控</h2></div>
+        <p>整合 MEP 生成、機構滑桿、純幾何干涉與熱電遙測的四合一面板，提供從設計驗證到機房營運監控的即時閉環。</p>
+      </div>
+      <div class="dsx-feature-grid">
+        <div class="reveal">
+          <div class="dsx-video-frame">
+            <video autoplay muted loop controls playsinline preload="metadata" poster="assets/dsx/06_ui_thermal_telemetry_kpi.jpg" aria-label="DSX Liquid Cooling Inspector v2 即時熱電 Telemetry 熱圖與 Load Spike 輪轉演示影片">
+              <source src="assets/dsx/dsx_tele.mp4" type="video/mp4">
+              您的瀏覽器不支援影片播放。
+            </video>
+            <div class="dsx-video-bar"><span>LIVE THERMAL HEATMAP &amp; LOAD SPIKE</span><span>AUTOPLAY · LOOP</span></div>
+          </div>
+        </div>
+        <div class="feature-copy reveal">
+          <p class="mono-label">MY_COMPANY.DSX_LC_INSPECTOR</p>
+          <h3>dsx:telemetry:* 屬性寫入與無損材質切換</h3>
+          <p>讀取 <code>rack_telemetry.json</code> 後即時將功耗（kW）、進出水溫（°C）與 GPU 負載（%）寫入機櫃 Prim 自訂屬性，並以父節點 <code>strongerThanDescendants</code> 套用 30–65 °C 藍→綠→黃→紅自發光熱圖。</p>
+          <div class="dsx-telemetry-legend" aria-label="溫度熱圖色階">
+            <div class="dsx-telemetry-legend-head"><span>OMNIPBR EMISSIVE RAMP</span><span>CRITICAL ≥ 58.0 °C (EMISSION 3.5)</span></div>
+            <div class="dsx-telemetry-bar"></div>
+            <div class="dsx-telemetry-stops"><span>30.0 °C Cool</span><span>42.2 °C Healthy</span><span>53.8 °C Warn</span><span>65.0 °C Critical</span></div>
+          </div>
+          <div class="spec-list">
+            <div><span>Pod ID / PUE</span><b>DSX-POD-01 · PUE 1.08</b></div>
+            <div><span>Total IT Load</span><b>792.0 kW (8 Racks)</b></div>
+            <div><span>CDU Primary Loop</span><b>32.0 °C → 44.5 °C · 185.0 LPM</b></div>
+            <div><span>Restore mode</span><b>RemoveProperty("material:binding")</b></div>
+          </div>
+          <button class="text-link" type="button" data-evidence-modal="evidence-telemetry-table" data-modal-title="DSX-POD-01 — 8-RACK THERMAL &amp; POWER TELEMETRY DATA">VIEW 8-RACK TELEMETRY DATA <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="challenges" aria-labelledby="challenges-title">
+      <div class="section-heading reveal">
+        <div><p class="section-index">07 / TECHNICAL DECISIONS</p><h2 id="challenges-title">關鍵 OpenUSD 工程決策</h2></div>
+        <p>在原生 CAD 與 Kit 109 Runtime 之間建立可重現、零殘留且不破壞上游資料的技術邊界。</p>
+      </div>
+      <div class="challenge-grid reveal">
+        <article><span>01</span><h3>Sublayer De-Instancing &amp; Y-Up Normalization</h3><p>CAD Converter 匯出 STEP 預設寫入 Z-up 並將零件封裝為唯讀 instanceable=true 原型；管線於非破壞性 Sublayer 自動遞迴解實例化並正規化 Y-up，不動原始 CAD 檔即完成材質與碰撞覆寫。</p></article>
+        <article><span>02</span><h3>Convex Decomposition vs. Convex Hull</h3><p>機櫃外框具中空內腔，convexHull 會將機櫃內腔包覆為實心凸包，造成 2U 剛體因初始穿透排斥而失穩；改採 convexDecomposition 搭配 TGS 求解器與 mm 尺度力學增益（角剛度依 L² 縮放），兼顧凹槽精度與關節穩定度。</p></article>
+        <article><span>03</span><h3>Broad-Phase AABB + Exact Narrow-Phase Mesh</h3><p>單靠 AABB 會將機櫃凹槽內的伺服器誤判為碰撞；採用 UsdGeom.BBoxCache 粗篩後接續 omni.physx overlap_mesh／Möller–Trumbore 三角網格精篩，不需按 Play 即能排除誤報並抓出真實穿透。</p></article>
+        <article><span>04</span><h3>Ancestor Material Override &amp; Lossless Restore</h3><p>熱圖模式在機櫃父節點以 strongerThanDescendants 單點壓過內部所有 CAD 子材質；還原時直接 RemoveProperty("material:binding") 而非寫入 Unbind Block，讓子件 OmniPBR 材質瞬間無損恢復。</p></article>
+      </div>
+    </section>
+
+    <section class="section appendix-section" id="downloads" aria-labelledby="download-title">
+      <div class="appendix-copy reveal">
+        <p class="section-index">08 / TECHNICAL APPENDIX</p>
+        <h2 id="download-title">深入探討 Python 原始碼與 USD 範例層？</h2>
+        <p>本頁已收錄核心實測數據、架構圖與驗證報告；若需進一步檢視 Kit 109 Extension 原始碼或 STEP / USDA 分層範例，歡迎來信索取技術附錄。</p>
+      </div>
+      <a class="button ghost reveal" href="mailto:ian90315@gmail.com?subject=DSX%20Liquid-Cooled%20AI%20Pod%20Technical%20Appendix">索取技術附錄 <span>↗</span></a>
+    </section>
+
+    <nav class="case-nav" aria-label="案例巡覽">
+      <a href="index.html#work">← 全部四個案例</a>
+      <a href="omni-mini-factory.html">下一案例：02 Omni Mini Factory →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><p><strong>DSX LIQUID-COOLED AI POD</strong><br>Native Creo AP242 to OpenUSD Digital Twin</p></div>
+    <a href="mailto:ian90315@gmail.com">ian90315@gmail.com ↗</a>
+    <a class="page-top-link" href="#top" aria-label="回到頁首">PAGE TOP ↑</a>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="圖片放大檢視">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="關閉圖片">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <dialog class="lightbox dsx-modal" data-evidence-dialog aria-label="工程證據與報告檢視">
+    <div class="dsx-modal-shell">
+      <div class="dsx-modal-head">
+        <h3 data-evidence-title>ENGINEERING EVIDENCE</h3>
+        <button type="button" class="lightbox-close" data-dialog-close aria-label="關閉視窗">×</button>
+      </div>
+      <div class="dsx-modal-body" data-evidence-body></div>
+    </div>
+  </dialog>
+
+  <template id="evidence-stage-mdl">
+    <p class="dsx-modal-note">以下內容直接對應 <code>verify_feature_and_clash.py</code>、<code>setup_lc_rack_physics.py</code> 與 <code>apply_industrial_mdl.py</code> 實機解析之 USD Stage 階層與材質參數。</p>
+    <h4 class="dsx-modal-subhead">Creo 19-Product USD Prim Tree (Y-Up · metersPerUnit = 0.001)</h4>
+    <pre class="dsx-pre">/asm_lc_rack_root_asm
+└─ ASM_LC_RACK_ROOT_ASM
+   ├─ ASM_RACK_FRAME                  [Static Collider: convexDecomposition · 30 mm hollow]
+   ├─ ASM_DOOR_FRONT                  [RigidBody 15.0 kg · convexHull · FrontDoor_RevoluteJoint]
+   ├─ ASM_DOOR_REAR                   [RigidBody 15.0 kg · convexHull · RearDoor_RevoluteJoint]
+   │  └─ PRT_DOOR_REAR_PANEL/Mesh
+   ├─ ASM_MANIFOLD_REAR               [Static Collider: convexDecomposition]
+   │  ├─ PRT_MANIFOLD_MAINPIPE_SUPPLY
+   │  ├─ PRT_MANIFOLD_MAINPIPE_RETURN
+   │  ├─ PRT_MANIFOLD_QD_NOZZLES      (PRT_MANIFOLD_QD_NOZZLE_SUPPLY / _RETURN)
+   │  └─ PRT_MANIFOLD_REAR_BRACKET/Mesh
+   ├─ ASM_SERVER_2U_LC                [RigidBody 25.0 kg · convexDecomposition · Server2U_PrismaticJoint]
+   │  ├─ PRT_CHASSIS_SHELL_2MM        (2.00 mm 6-face shell · 440.00 × 88.90 × 800.00 mm)
+   │  └─ PRT_REAR_QD_PORTS            (PRT_REAR_QD_PORT_SUPPLY / _RETURN)
+   └─ Joints                          (FrontDoor_RevoluteJoint, RearDoor_RevoluteJoint, Server2U_PrismaticJoint)
+/Looks                                (4 OmniPBR.mdl + UsdPreviewSurface shaders)
+/PhysicsScene                         (Gravity Y = -9810.0 mm/s², TGS + CCD)</pre>
+
+    <h4 class="dsx-modal-subhead">Rule-Bound OmniPBR.mdl Material Parameters</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>Material Name</th><th>Target Pattern</th><th>Base Color (RGB)</th><th>Roughness / Metallic</th><th>Opacity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Mat_Rack_Frame_PowderCoat</code></td><td><code>*Rack_Frame*, *Frame_Body*</code></td><td><code>(0.06, 0.065, 0.075)</code></td><td><code>0.65 / 0.80</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Manifold_Stainless</code></td><td><code>*Manifold*, *QD*</code></td><td><code>(0.78, 0.80, 0.84)</code></td><td><code>0.15 / 0.95</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Chassis_Galvanized</code></td><td><code>*Chassis_Shell*, *Server_2U*</code></td><td><code>(0.64, 0.67, 0.70)</code></td><td><code>0.35 / 0.85</code></td><td><code>1.0</code></td></tr>
+          <tr><td><code>Mat_Door_TintedGlass</code></td><td><code>*Door*</code></td><td><code>(0.12, 0.18, 0.24)</code></td><td><code>0.08 / 0.05</code></td><td><code>0.45 (Enabled)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <template id="evidence-audit-report">
+    <p class="dsx-modal-note">實測來源：<code>dsx_v2_audit_report.md</code>（檢核場景 <code>lc_rack_physics_convexDecomposition.usda</code>，模式：Geometry-Only 不按 Play）。規格門檻來源：<code>lc_rack_feature_spec.md</code>（v2.0）。</p>
+    <h4 class="dsx-modal-subhead">一、CAD 特徵與對位約束驗收（C-01 ~ C-04）</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>編號</th><th>檢核項目</th><th>狀態</th><th>實測數值</th><th>規格門檻</th><th>詳細說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>C-01</code></td><td>Rack Bottom Datum (FFL Y=0)</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>Min Y = 0.000 mm (err=0.000 mm)</code></td><td><code>0.00 ± 0.50 mm</code></td><td><code>/asm_lc_rack_root_asm/ASM_LC_RACK_ROOT_ASM/ASM_RACK_FRAME</code></td></tr>
+          <tr><td><code>C-02</code></td><td>2U Server Chassis Envelope</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>440.00 W × 88.90 H × 800.00 D mm</code></td><td><code>440.00 × 88.90 (2U) × 800.00 ± 0.50 mm</code></td><td><code>1U=44.45 mm → 2U=88.90 mm</code></td></tr>
+          <tr><td><code>C-03</code></td><td>2U Chassis Shell Thickness</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>avg=2.000 mm (max_err=0.000 mm)</code></td><td><code>2.00 ± 0.15 mm</code></td><td>Left (-X)=2.00mm, Right (+X)=2.00mm, Bottom (-Y)=2.00mm, Top (+Y)=2.00mm, Back (-Z)=2.00mm, Front (+Z)=2.00mm</td></tr>
+          <tr><td><code>C-04.1</code></td><td>QD Coaxial: Supply QD</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>radial=0.000 mm (dX=0.00, dY=0.00, Z_gap=15.0 mm)</code></td><td><code>≤ 1.00 mm</code></td><td>Port(200.0, 1044.5) vs Nozzle(200.0, 1044.4)</td></tr>
+          <tr><td><code>C-04.2</code></td><td>QD Coaxial: Return QD</td><td><span class="dsx-badge is-pass">PASS</span></td><td><code>radial=0.050 mm (dX=0.00, dY=0.05, Z_gap=15.0 mm)</code></td><td><code>≤ 1.00 mm</code></td><td>Port(160.0, 1044.5) vs Nozzle(160.0, 1044.4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="dsx-modal-subhead">二、兩階段純幾何干涉檢核（C-05：Broad-phase AABB → Narrow-phase Mesh）</h4>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>檢測組合</th><th>Broad-phase (BBoxCache)</th><th>Narrow-phase (Mesh)</th><th>精篩引擎</th><th>穿透部件對</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rear Door vs Rear Manifold (Bracket Clash Target)</td><td><span class="dsx-badge is-overlap">OVERLAP (1對)</span></td><td><span class="dsx-badge is-clash">CLASH (1對)</span></td><td><code>pxr-TriangleMesh-Exact</code></td><td><code>PRT_DOOR_REAR_PANEL/Mesh</code> ↔ <code>PRT_MANIFOLD_REAR_BRACKET/Mesh</code></td></tr>
+          <tr><td>2U Server vs Hollow Rack Frame (AABB vs Mesh)</td><td><span class="dsx-badge is-overlap">OVERLAP (3對)</span></td><td><span class="dsx-badge is-pass">CLEAR (排除誤報)</span></td><td><code>pxr-TriangleMesh-Exact</code></td><td>—</td></tr>
+          <tr><td>Front Door vs Rack Frame (3mm Clearance)</td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><code>None (Broad-phase clear)</code></td><td>—</td></tr>
+          <tr><td>2U Server vs Rear Manifold (Blind-Mate Gap)</td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><span class="dsx-badge is-pass">CLEAR</span></td><td><code>None (Broad-phase clear)</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <template id="evidence-telemetry-table">
+    <p class="dsx-modal-note">數據來源：<code>rack_telemetry.json</code> 基準快照（總負載 <code>792.0 kW</code>、PUE <code>1.08</code>、CDU 冰水 <code>32.0 °C → 44.5 °C</code>、流量 <code>185.0 LPM</code>）。告警門檻：<code>WARNING ≥ 50.0 °C</code>、<code>CRITICAL ≥ 58.0 °C</code> 或功耗 <code>&gt; 120.0 kW</code>。註：上方實機演示影片（<code>dsx_tele.mp4</code>）展現開啟熱圖後點擊 <code>Simulate Load Spike</code> 動態輪轉熱點至 <code>RowA_North/DSX_LC_Rack_02</code>（<code>63.8 °C / 129.5 kW</code>）與 <code>RowB_South/DSX_LC_Rack_03</code>（<code>53.5 °C / 116.2 kW</code>）及無損還原材質之過程。</p>
+    <div class="dsx-table-wrap">
+      <table class="dsx-audit-table">
+        <thead>
+          <tr><th>機櫃路徑（基準快照）</th><th>Power (kW)</th><th>Inlet → Outlet (°C)</th><th>GPU Util</th><th>狀態分類</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>RowA_North/DSX_LC_Rack_01</code></td><td><code>68.5 kW</code></td><td><code>31.8 °C → 34.2 °C</code></td><td><code>54%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_02</code></td><td><code>96.4 kW</code></td><td><code>32.1 °C → 41.8 °C</code></td><td><code>78%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_03</code></td><td><code>116.2 kW</code></td><td><code>32.5 °C → 53.5 °C</code></td><td><code>93%</code></td><td><span class="dsx-badge is-overlap">WARNING</span></td></tr>
+          <tr><td><code>RowA_North/DSX_LC_Rack_04</code></td><td><code>103.8 kW</code></td><td><code>32.2 °C → 44.6 °C</code></td><td><code>84%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_01</code></td><td><code>98.0 kW</code></td><td><code>32.0 °C → 42.5 °C</code></td><td><code>80%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_02</code></td><td><code>129.5 kW</code></td><td><code>33.4 °C → 63.8 °C</code></td><td><code>99%</code></td><td><span class="dsx-badge is-clash">CRITICAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_03</code></td><td><code>107.6 kW</code></td><td><code>32.3 °C → 46.2 °C</code></td><td><code>86%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+          <tr><td><code>RowB_South/DSX_LC_Rack_04</code></td><td><code>72.0 kW</code></td><td><code>31.9 °C → 35.6 °C</code></td><td><code>58%</code></td><td><span class="dsx-badge is-pass">NORMAL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+</body>
+</html>
